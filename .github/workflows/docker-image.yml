@@ -26,18 +26,16 @@ env:
 
 jobs:
   build:
-    name: Build ${{ matrix.platform }}
+    name: Build ${{ matrix.arch }}
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - runner: ubuntu-24.04
-            platform: linux/amd64
-            pair: linux-amd64
+            arch: amd64
           - runner: ubuntu-24.04-arm
-            platform: linux/arm64
-            pair: linux-arm64
+            arch: arm64
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -49,43 +47,20 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push by digest
-        id: build
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          platforms: ${{ matrix.platform }}
-          file: docker/production/web/Dockerfile
-          provenance: false
-          sbom: false
-          outputs: type=image,name=${{ env.IMAGE_NAME }},push-by-digest=true,name-canonical=true,push=true
-
-      - name: Export digest
+      - name: Build and push
+        env:
+          ARCH: ${{ matrix.arch }}
         run: |
-          mkdir -p "${{ runner.temp }}/digests"
-          digest="${{ steps.build.outputs.digest }}"
-          touch "${{ runner.temp }}/digests/${digest#sha256:}"
-
-      - name: Upload digest
-        uses: actions/upload-artifact@v4
-        with:
-          name: digests-${{ matrix.pair }}
-          path: ${{ runner.temp }}/digests/*
-          if-no-files-found: error
-          retention-days: 1
+          set -eu
+          tag="${IMAGE_NAME}:${GITHUB_SHA}-${ARCH}"
+          docker build -f docker/production/web/Dockerfile -t "$tag" .
+          docker push "$tag"
 
   merge:
     name: Publish multi-arch tags
     runs-on: ubuntu-24.04
     needs: build
     steps:
-      - name: Download digests
-        uses: actions/download-artifact@v4
-        with:
-          path: ${{ runner.temp }}/digests
-          pattern: digests-*
-          merge-multiple: true
-
       - name: Login to GHCR
         uses: docker/login-action@v3
         with:
@@ -93,11 +68,7 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
       - name: Create and push manifest list
-        working-directory: ${{ runner.temp }}/digests
         env:
           EVENT_NAME: ${{ github.event_name }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
@@ -106,7 +77,10 @@ jobs:
           COMMIT_SHA: ${{ github.sha }}
         run: |
           set -eu
-          tags=()
+          sources=(
+            "${IMAGE_NAME}:${COMMIT_SHA}-amd64"
+            "${IMAGE_NAME}:${COMMIT_SHA}-arm64"
+          )
           reject_tag() {
             case "$1" in
               ""|latest|*/*|*" "*|*"'"*)
@@ -115,19 +89,20 @@ jobs:
                 ;;
             esac
           }
+          publish() {
+            docker manifest create "${IMAGE_NAME}:$1" "${sources[@]}"
+            docker manifest push "${IMAGE_NAME}:$1"
+          }
           if [ "$EVENT_NAME" = "release" ]; then
-            tags+=(-t "${IMAGE_NAME}:${RELEASE_TAG}" -t "${IMAGE_NAME}:latest")
+            publish "$RELEASE_TAG"
+            publish latest
           elif [ "$EVENT_NAME" = "push" ]; then
-            tags+=(-t "${IMAGE_NAME}:${COMMIT_SHA}")
+            publish "$COMMIT_SHA"
           elif [ "$PROMOTE_LATEST" = "true" ]; then
             reject_tag "$INPUT_TAG"
-            tags+=(-t "${IMAGE_NAME}:${INPUT_TAG}" -t "${IMAGE_NAME}:latest")
+            publish "$INPUT_TAG"
+            publish latest
           else
             reject_tag "$INPUT_TAG"
-            tags+=(-t "${IMAGE_NAME}:${INPUT_TAG}")
+            publish "$INPUT_TAG"
           fi
-          images=()
-          for digest in *; do
-            images+=("${IMAGE_NAME}@sha256:${digest}")
-          done
-          docker buildx imagetools create "${tags[@]}" "${images[@]}"
