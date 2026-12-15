@@ -1,21 +1,8 @@
 name: Docker Image CI
 
 on:
-  push:
-    branches: [ main ]
   release:
     types: [published]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Image tag to publish.
-        required: true
-        type: string
-      promote_latest:
-        description: Also move latest to this tag.
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -39,6 +26,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
 
       - name: Login to GHCR
         uses: docker/login-action@v3
@@ -50,9 +39,16 @@ jobs:
       - name: Build and push
         env:
           ARCH: ${{ matrix.arch }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           set -eu
-          tag="${IMAGE_NAME}:${GITHUB_SHA}-${ARCH}"
+          case "$RELEASE_TAG" in
+            ""|latest|*/*|*" "*|*"'"*)
+              echo "Release tag must be a single tag other than latest." >&2
+              exit 1
+              ;;
+          esac
+          tag="${IMAGE_NAME}:${RELEASE_TAG}-${ARCH}"
           docker build -f docker/production/web/Dockerfile -t "$tag" .
           docker push "$tag"
 
@@ -70,39 +66,22 @@ jobs:
 
       - name: Create and push manifest list
         env:
-          EVENT_NAME: ${{ github.event_name }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-          INPUT_TAG: ${{ inputs.tag }}
-          PROMOTE_LATEST: ${{ inputs.promote_latest }}
-          COMMIT_SHA: ${{ github.sha }}
         run: |
           set -eu
+          case "$RELEASE_TAG" in
+            ""|latest|*/*|*" "*|*"'"*)
+              echo "Release tag must be a single tag other than latest." >&2
+              exit 1
+              ;;
+          esac
           sources=(
-            "${IMAGE_NAME}:${COMMIT_SHA}-amd64"
-            "${IMAGE_NAME}:${COMMIT_SHA}-arm64"
+            "${IMAGE_NAME}:${RELEASE_TAG}-amd64"
+            "${IMAGE_NAME}:${RELEASE_TAG}-arm64"
           )
-          reject_tag() {
-            case "$1" in
-              ""|latest|*/*|*" "*|*"'"*)
-                echo "Image tag must be a single tag other than latest." >&2
-                exit 1
-                ;;
-            esac
-          }
           publish() {
             docker manifest create "${IMAGE_NAME}:$1" "${sources[@]}"
             docker manifest push "${IMAGE_NAME}:$1"
           }
-          if [ "$EVENT_NAME" = "release" ]; then
-            publish "$RELEASE_TAG"
-            publish latest
-          elif [ "$EVENT_NAME" = "push" ]; then
-            publish "$COMMIT_SHA"
-          elif [ "$PROMOTE_LATEST" = "true" ]; then
-            reject_tag "$INPUT_TAG"
-            publish "$INPUT_TAG"
-            publish latest
-          else
-            reject_tag "$INPUT_TAG"
-            publish "$INPUT_TAG"
-          fi
+          publish "$RELEASE_TAG"
+          publish latest
