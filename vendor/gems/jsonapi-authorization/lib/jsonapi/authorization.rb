@@ -1,4 +1,5 @@
 require "jsonapi-resources"
+require "jsonapi/authorization/include_directives"
 require "jsonapi/authorization/authorizing_processor"
 require "jsonapi/authorization/configuration"
 require "jsonapi/authorization/default_pundit_authorizer"

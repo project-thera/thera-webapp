@@ -15,11 +15,11 @@ module JSONAPI::Utils
 
     # Instantiate the request object.
     #
-    # @return [JSONAPI::RequestParser]
+    # @return [JSONAPI::Request]
     #
     # @api public
     def setup_request
-      @request ||= JSONAPI::RequestParser.new(
+      @request ||= JSONAPI::Request.new(
         params,
         context: context,
         key_formatter: key_formatter,
@@ -32,25 +32,6 @@ module JSONAPI::Utils
     # @api public
     def check_request
       @request.errors.blank? || jsonapi_render_errors(json: @request)
-    end
-
-    # Override the JSONAPI::ActsAsResourceController#process_request method.
-    #
-    # It might be removed when the following line on JR is fixed:
-    # https://github.com/cerebris/jsonapi-resources/blob/release-0-8/lib/jsonapi/acts_as_resource_controller.rb#L62
-    #
-    # @return [String]
-    #
-    # @api public
-    def process_request
-      operations = @request.operations
-      unless JSONAPI.configuration.resource_cache.nil?
-        operations.each {|op| op.options[:cache_serializer] = resource_serializer }
-      end
-      results = process_operations(operations)
-      render_results(results)
-    rescue => e
-      handle_exceptions(e)
     end
 
     # Helper to get params for the main resource.
