@@ -2,13 +2,10 @@ version: '3.8'
 services:
   db:
     container_name: app.proyectothera.com.ar_db
-    # this is the only implementation compatible with armv7
-    image: linuxserver/mariadb:10.5.15
+    image: mariadb:12.3.4
     env_file: docker/production/.env
-    logging:
-      driver: none
     volumes:
-      - db_data:/config
+      - db_data_12:/var/lib/mysql
     restart: unless-stopped
     networks:
       - default
@@ -38,7 +35,7 @@ services:
       - default
 
 volumes:
-  db_data:
+  db_data_12:
   # web_gems:
   web_log:
   # web_modules:

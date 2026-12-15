@@ -2,12 +2,9 @@ version: '3.8'
 services:
   db:
     env_file: docker/development/.env
-    # this is the only implementation compatible with armv7
-    image: linuxserver/mariadb:10.5.15
+    image: mariadb:12.3.4
     volumes:
-      - db_data:/config
-    logging:
-      driver: none
+      - db_data_12:/var/lib/mysql
 
   web: &web
     env_file: docker/development/.env
@@ -51,5 +48,5 @@ services:
       - db
 
 volumes:
-  db_data:
+  db_data_12:
   bundle4:
