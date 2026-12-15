@@ -60,9 +60,9 @@ class Api::V1::BaseResource < JSONAPI::Resource
       @model.send(association_name).each do | relation |
         attributes = JSONAPI::ResourceSerializer.new(resource_class)
           .serialize_to_hash(resource_class.new(relation, context))
-          .dig(:data, 'attributes')
+          .dig("data", "attributes") || {}
 
-        attributes['id'] = relation.id
+        attributes["id"] = relation.id
 
         out << attributes
       end

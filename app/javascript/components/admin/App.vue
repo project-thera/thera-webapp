@@ -2,7 +2,7 @@
   <v-app>
     <Navbar />
     <v-main>
-      <v-container fluid class="pa-12">
+      <v-container fluid class="pa-4 pa-md-12">
         <router-view />
       </v-container>
     </v-main>

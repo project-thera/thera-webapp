@@ -2,17 +2,29 @@
   <div class="search-input">
     <v-text-field
       v-model="search"
-      prepend-inner-icon="$magnify"
       variant="solo"
       density="compact"
       hide-details
       single-line
       bg-color="white"
       :placeholder="placeholder"
-      @click:prepend-inner="onSearch"
+      :title="searchHint"
+      :aria-label="searchHint"
       @click:clear="onClear"
       @keyup.enter="onSearch"
     >
+      <template #prepend-inner>
+        <v-btn
+          icon
+          size="small"
+          variant="text"
+          :aria-label="searchHint"
+          :title="searchHint"
+          @click.stop="onSearch"
+        >
+          <v-icon icon="$magnify" />
+        </v-btn>
+      </template>
       <template #append>
         <v-btn v-if="showClear" icon size="small" @click="onClear">
           <v-icon size="large" icon="$close"></v-icon>
@@ -75,6 +87,9 @@ export default {
     },
     smAndUp() {
       return this.$vuetify.display.smAndUp;
+    },
+    searchHint() {
+      return "Presione Enter para buscar";
     }
   },
   watch: {

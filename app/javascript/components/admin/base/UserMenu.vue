@@ -2,7 +2,15 @@
   <div id="user-menu" align="center">
     <v-menu attach="#user-menu" location="bottom end">
       <template #activator="{ props }">
-        <v-btn icon size="x-large" class="text-white" :ripple="false" v-bind="props">
+        <v-btn
+          v-bind="props"
+          icon
+          size="x-large"
+          class="text-white"
+          :ripple="false"
+          :aria-label="accountName"
+          :title="accountName"
+        >
           <v-icon icon="$accountCircle"></v-icon>
         </v-btn>
       </template>
@@ -18,6 +26,10 @@
             <v-list-item-title> Cambiar contraseña </v-list-item-title>
           </v-list-item-content>
         </v-list-item> -->
+
+        <v-list-item v-if="currentUser">
+          <v-list-item-title>{{ accountName }}</v-list-item-title>
+        </v-list-item>
 
         <v-list-item
           :key="'Cerrar sesión'"
@@ -42,6 +54,15 @@ export default {
       signOutUrl: window.location.origin + "/users/sign_out",
     };
   },
+  computed: {
+    currentUser() {
+      return this.$store.state.user.currentUser;
+    },
+    accountName() {
+      if (!this.currentUser) return "";
+      return this.currentUser.fullname || this.currentUser.username;
+    }
+  }
 };
 </script>
 

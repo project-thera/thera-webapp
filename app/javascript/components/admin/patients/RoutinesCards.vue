@@ -20,31 +20,35 @@
         </v-col>
       </v-row>
 
-      <v-row v-if="routines.length == 0">
-        <p>El paciente no tiene rutinas</p>
+      <v-row v-if="error">
+        <v-col>
+          <p class="mb-4">No se pudieron cargar las rutinas.</p>
+          <v-btn color="primary" @click="loadRoutines(page)">Reintentar</v-btn>
+        </v-col>
       </v-row>
 
-      <!--
-      <v-row>
-        <v-btn
-          v-if="$can('addRoutine', patient)"
-          class="mt-2"
-          color="primary"
-          :title="$t('views.actions.addRoutine')"
-          @click.stop="
-            $router.push({
+      <v-row v-else-if="routines.length == 0">
+        <v-col>
+          <p class="mb-4">{{ $t("views.commons.emptyList") }}</p>
+          <v-btn
+            v-if="$can('addRoutine', patient)"
+            color="primary"
+            :to="{
               name: 'admin-patients-add-routine',
               params: { id: patient.id }
-            })
-          "
-        >
-          Agregar Rutina
-        </v-btn>
+            }"
+          >
+            {{ $t("views.actions.addRoutine") }}
+          </v-btn>
+        </v-col>
       </v-row>
-      -->
 
-      <div>
-        <v-pagination v-model="page" :length="pageCount" @input="paginate" />
+      <div v-if="!error">
+        <v-pagination
+          v-model="page"
+          :length="pageCount"
+          @update:model-value="paginate"
+        />
       </div>
     </v-container>
   </div>
@@ -82,6 +86,10 @@ export default {
     loading: {
       type: Boolean,
       required: true
+    },
+    error: {
+      type: Boolean,
+      default: false
     }
   },
   data() {

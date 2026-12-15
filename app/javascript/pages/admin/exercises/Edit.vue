@@ -1,6 +1,6 @@
 <template>
   <div v-if="exercise">
-    <h1>Editar ejercicio {{ exercise }}</h1>
+    <Teleport to="#page-title">Editar ejercicio {{ exercise }}</Teleport>
     <Form :exercise="exercise" />
   </div>
 </template>

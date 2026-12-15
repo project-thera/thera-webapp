@@ -1,19 +1,5 @@
 <template>
   <v-card-actions>
-    <v-btn
-      v-if="$can('show', routine)"
-      icon
-      :title="$t('views.actions.show')"
-      @click.stop="
-        $router.push({
-          name: 'admin-routines-show',
-          params: { id: routine.id }
-        })
-      "
-    >
-      <v-icon size="large" icon="$eye"></v-icon>
-    </v-btn>
-
     <ResourceActionButton
       v-if="$can('discard', routine)"
       :resource="routine"

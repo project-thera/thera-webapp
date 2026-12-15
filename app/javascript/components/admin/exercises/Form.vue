@@ -11,15 +11,18 @@
               v-slot="{ componentField, errors }"
             >
               <v-btn-toggle
-                v-for="exerciseType in exerciseTypeOptions"
-                :key="exerciseType.value"
                 v-bind="componentField"
+                class="exercise-types"
                 :error-messages="errors"
                 @update:model-value="resetExerciseSteps"
               >
-                <v-btn :value="exerciseType.value">
+                <v-btn
+                  v-for="exerciseType in exerciseTypeOptions"
+                  :key="exerciseType.value"
+                  :value="exerciseType.value"
+                >
+                  <v-icon :icon="exerciseTypeIcon[exerciseType.value]" start />
                   <span>{{ exerciseType.text }}</span>
-                  <v-icon :icon="exerciseTypeIcon[exerciseType.value]" />
                 </v-btn>
               </v-btn-toggle>
               <div class="v-messages theme--light error--text" role="alert">
@@ -76,8 +79,8 @@
                 {{ $t("attributes.exercise.exerciseSteps") }}
               </h3>
               <v-btn
-                color="success"
-                small
+                color="primary"
+                size="small"
                 tile
                 elevation="0"
                 @click="addExerciseStep"
@@ -237,3 +240,10 @@ export default {
   }
 };
 </script>
+
+<style scoped>
+.exercise-types {
+  height: auto;
+  flex-wrap: wrap;
+}
+</style>

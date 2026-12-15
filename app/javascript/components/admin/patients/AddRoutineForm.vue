@@ -79,7 +79,13 @@
           <v-row>
             <v-col cols="12">
               <SaveButton />
-              <DiscardButton to="/admin/usuarios" />
+              <DiscardButton
+                :to="{
+                  name: 'admin-patients-show',
+                  params: { id: patient.id },
+                  query: { tab: 'Información' }
+                }"
+              />
             </v-col>
           </v-row>
         </v-container>

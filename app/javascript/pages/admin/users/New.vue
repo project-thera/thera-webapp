@@ -1,10 +1,7 @@
 <template>
   <div>
     <article>
-      <h1 class="mb-2">
-        {{ $t("views.users.new.title") }}
-      </h1>
-
+      <Teleport to="#page-title">{{ $t("views.users.new.title") }}</Teleport>
       <Form />
     </article>
   </div>

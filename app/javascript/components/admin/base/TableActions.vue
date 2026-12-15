@@ -22,31 +22,42 @@
 
     <div class="text-right">
       <template v-if="recordCount > 0">
-        <!--
-          <span class="text--secondary">
+        <span class="text--secondary">
           Página {{ currentPage }} de {{ totalPages }}
-          </span>
-        -->
+        </span>
         <span class="text--secondary">
           Mostrando {{ startItem }}-{{ endItem }} de {{ recordCount }} registros
         </span>
-        <v-btn icon class="mx-1" :disabled="!hasPrev" @click="prev">
+        <v-btn
+          icon
+          class="mx-1"
+          aria-label="Página anterior"
+          title="Página anterior"
+          :disabled="!hasPrev"
+          @click="prev"
+        >
           <v-icon icon="$chevronLeft"></v-icon>
         </v-btn>
-        <v-btn icon class="mx-1" :disabled="!hasNext" @click="next">
+        <v-btn
+          icon
+          class="mx-1"
+          aria-label="Página siguiente"
+          title="Página siguiente"
+          :disabled="!hasNext"
+          @click="next"
+        >
           <v-icon icon="$chevronRight"></v-icon>
         </v-btn>
 
         <v-menu :close-on-content-click="false">
           <template #activator="{ props }">
             <v-btn
-              icon
-              small
+              variant="text"
               title="Ir a la página"
               :disabled="totalPages == 1"
               v-bind="props"
             >
-              <v-icon icon="$fileFind"></v-icon>
+              Ir
             </v-btn>
           </template>
           <v-card>
