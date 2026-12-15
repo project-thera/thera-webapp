@@ -2,14 +2,25 @@
   <div class="mt-4">
     <v-row>
       <v-col cols="12" md="6">
-        <div class="d-flex">
+        <div v-if="!editing && !file" class="d-flex align-center">
+          <span class="text-medium-emphasis mr-4">Sin ficha</span>
+          <v-btn
+            v-if="$can('updateFile', patient)"
+            variant="text"
+            color="primary"
+            @click="makeEditable"
+          >
+            Editar ficha
+          </v-btn>
+        </div>
+        <div v-else class="d-flex">
           <v-textarea
             v-model="file"
             :disabled="!editing"
             :label="$t('attributes.user.file')"
           />
           <v-btn
-            v-if="$can('updateFile', patient)"
+            v-if="$can('updateFile', patient) && !editing"
             icon
             class="ma-4"
             :title="$t('views.actions.edit')"

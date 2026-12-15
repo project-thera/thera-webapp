@@ -22,6 +22,9 @@
           <tr>
             <th>id</th>
             <th>{{ $t("attributes.group.name") }}</th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.user.updatedAt") }}
+            </th>
             <th></th>
           </tr>
         </thead>
@@ -29,8 +32,6 @@
           <tr
             v-for="group in groups.toArray()"
             :key="group.id"
-            @mouseover="selectedRow = group.id"
-            @mouseleave="selectedRow = 0"
             @click="
               $can('show', group) &&
                 $router.push({
@@ -52,19 +53,11 @@
               <v-icon v-if="group.discarded" icon="$delete"></v-icon>
               {{ group.name }}
             </td>
-            <td class="object-actions text-right d-none d-md-table-cell">
-              <ObjectActions v-if="selectedRow === group.id" :group="group" />
-              <div v-else>{{
-                $minifyUpdatedAt(group.updatedAt)
-              }}</div>
+            <td class="d-none d-md-table-cell">
+              {{ $minifyUpdatedAt(group.updatedAt) }}
             </td>
-            <td class="d-table-cell d-md-none">
-              <MoreActions>
-                <v-list-item>Action #1</v-list-item>
-                <v-list-item>Action #2</v-list-item>
-                <v-list-item>Action #3</v-list-item>
-                <v-list-item>Action #4</v-list-item>
-              </MoreActions>
+            <td class="object-actions text-right">
+              <ObjectActions :group="group" />
             </td>
           </tr>
         </tbody>
@@ -88,7 +81,6 @@ export default {
   },
   data({ groups }) {
     return {
-      selectedRow: 0,
       selectedRows: [],
       groupsArray: groups.toArray(),
     };

@@ -1,11 +1,12 @@
 <template>
   <div>
     <v-navigation-drawer v-model="isOpen" width="275" class="pt-16">
-      <v-list nav>
+      <v-list nav color="primary">
         <v-list-item
           v-for="link in visibleLinks"
           :key="link.title"
           :to="{ name: link.route }"
+          :active="isCurrent(link)"
         >
           <template #prepend>
             <v-icon :icon="link.icon" />
@@ -16,7 +17,7 @@
 
       <v-divider />
 
-      <v-list v-if="visibleAdminLinks.length > 0">
+      <v-list v-if="visibleAdminLinks.length > 0" color="primary">
         <v-list-group>
           <template #activator="{ props }">
             <v-list-item v-bind="props">
@@ -33,6 +34,7 @@
             v-for="link in visibleAdminLinks"
             :key="link.title"
             :to="{ name: link.route }"
+            :active="isCurrent(link)"
           >
             <template #prepend>
               <v-icon :icon="link.icon" />
@@ -45,9 +47,6 @@
       <template #append>
         <div class="px-5 py-1">
           <v-btn rounded variant="text" class="text-lowercase">v0.5.0</v-btn> <!-- x-release-please-version -->
-          <v-btn icon class="float-right">
-            <v-icon icon="$helpCircleOutline"></v-icon>
-          </v-btn>
         </div>
       </template>
     </v-navigation-drawer>
@@ -72,7 +71,7 @@ export default {
       isOpen: null,
       links: [
         {
-          icon: "$account",
+          icon: "$clipboardText",
           title: this.$t("views.menu.exercises"),
           route: "admin-exercises",
           if: this.$can("index", "Exercise")
@@ -113,6 +112,28 @@ export default {
     drawer() {
       this.isOpen = !this.isOpen;
     }
+  },
+  methods: {
+    isCurrent(link) {
+      const path = this.$route.path;
+      if (link.route === "admin-patients") {
+        return (
+          path === "/" ||
+          path === "/admin" ||
+          path.startsWith("/admin/pacientes")
+        );
+      }
+      if (link.route === "admin-exercises") {
+        return path.startsWith("/admin/ejercicios");
+      }
+      if (link.route === "admin-users") {
+        return path.startsWith("/admin/usuarios");
+      }
+      if (link.route === "admin-groups") {
+        return path.startsWith("/admin/grupos");
+      }
+      return this.$route.name === link.route;
+    }
   }
 };
 </script>
@@ -125,5 +146,14 @@ export default {
 .v-application .primary--text {
   color: inherit !important;
   background: inherit;
+}
+
+:deep(.v-list-item--active) {
+  color: rgb(var(--v-theme-primary));
+}
+
+:deep(.v-list-item--active .v-list-item-title),
+:deep(.v-list-item--active .v-icon) {
+  color: rgb(var(--v-theme-primary));
 }
 </style>

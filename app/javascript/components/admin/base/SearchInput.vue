@@ -1,9 +1,12 @@
 <template>
-  <div class="search-input mt-7">
+  <div class="search-input">
     <v-text-field
       v-model="search"
       prepend-inner-icon="$magnify"
       variant="solo"
+      density="compact"
+      hide-details
+      single-line
       bg-color="white"
       :placeholder="placeholder"
       @click:prepend-inner="onSearch"
@@ -98,20 +101,8 @@ export default {
 
 <style lang="scss" scoped>
 .search-input {
-  width: 650px;
-  position: relative;
-
-  @media (max-width: 800px) {
-    width: 400px;
-  }
-
-  @media (max-width: 500px) {
-    width: 300px;
-  }
-
-  @media (max-width: 400px) {
-    width: 200px;
-  }
+  width: 100%;
+  max-width: 650px;
 }
 
 .col {

@@ -1,6 +1,7 @@
 <template>
   <Suspense :object="patient">
     <div v-if="patient">
+      <Teleport to="#page-title">{{ patient.fullname }}</Teleport>
       <h1 class="mb-8">Paciente {{ patient.fullname }}</h1>
 
       <v-btn

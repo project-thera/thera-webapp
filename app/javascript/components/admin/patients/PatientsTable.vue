@@ -21,9 +21,16 @@
         <thead>
           <tr>
             <th>{{ $t("attributes.user.fullname") }}</th>
-            <th>{{ $t("attributes.user.email") }}</th>
-            <th>{{ $t("attributes.user.lastSignInAt") }}</th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.user.email") }}
+            </th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.user.lastSignInAt") }}
+            </th>
             <th>{{ $t("attributes.user.supervisor") }}</th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.user.updatedAt") }}
+            </th>
             <th></th>
           </tr>
         </thead>
@@ -31,8 +38,6 @@
           <tr
             v-for="patient in patients.toArray()"
             :key="patient.id"
-            @mouseover="selectedRow = patient.id"
-            @mouseleave="selectedRow = 0"
             @click="
               $can('show', patient) &&
                 $router.push({
@@ -45,10 +50,12 @@
               <v-icon v-if="patient.discarded" icon="$delete"></v-icon>
               {{ patient.fullname }}
             </td>
-            <td>
+            <td class="d-none d-md-table-cell">
               {{ patient.email }}
             </td>
-            <td>{{ parseDate(patient.lastSignInAt) }}</td>
+            <td class="d-none d-md-table-cell">
+              {{ parseDate(patient.lastSignInAt) }}
+            </td>
             <td>
               <template v-if="patient.supervisor()">
                 {{ patient.supervisor() }}
@@ -57,12 +64,11 @@
                 <v-chip>Sin supervisor</v-chip>
               </template>
             </td>
-            <td class="object-actions text-right d-none d-md-table-cell">
-              <ObjectActions
-                v-if="selectedRow === patient.id"
-                :patient="patient"
-              />
-              <div v-else>{{ $minifyUpdatedAt(patient.updatedAt) }}</div>
+            <td class="d-none d-md-table-cell">
+              {{ $minifyUpdatedAt(patient.updatedAt) }}
+            </td>
+            <td class="object-actions text-right">
+              <ObjectActions :patient="patient" />
             </td>
           </tr>
         </tbody>
@@ -86,7 +92,6 @@ export default {
   },
   data({ patients }) {
     return {
-      selectedRow: 0,
       selectedRows: [],
       patientsArray: patients.toArray()
     };

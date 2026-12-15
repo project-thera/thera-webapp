@@ -22,9 +22,18 @@
           <tr>
             <th>{{ $t("attributes.user.username") }}</th>
             <th>{{ $t("attributes.user.fullname") }}</th>
-            <th>{{ $t("attributes.user.email") }}</th>
-            <th>{{ $t("attributes.user.lastSignInAt") }}</th>
-            <th>{{ $t("attributes.user.lastSignInIp") }}</th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.user.email") }}
+            </th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.user.lastSignInAt") }}
+            </th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.user.lastSignInIp") }}
+            </th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.user.updatedAt") }}
+            </th>
             <th></th>
           </tr>
         </thead>
@@ -32,8 +41,6 @@
           <tr
             v-for="user in users.toArray()"
             :key="user.id"
-            @mouseover="selectedRow = user.id"
-            @mouseleave="selectedRow = 0"
             @click="
               $can('show', user) &&
                 $router.push({
@@ -49,14 +56,18 @@
             <td>
               {{ user.fullname }}
             </td>
-            <td>
+            <td class="d-none d-md-table-cell">
               {{ user.email }}
             </td>
-            <td>{{ parseDate(user.lastSignInAt) }}</td>
-            <td>{{ user.lastSignInIp }}</td>
-            <td class="object-actions text-right d-none d-md-table-cell">
-              <ObjectActions v-if="selectedRow === user.id" :user="user" />
-              <div v-else>{{ $minifyUpdatedAt(user.updatedAt) }}</div>
+            <td class="d-none d-md-table-cell">
+              {{ parseDate(user.lastSignInAt) }}
+            </td>
+            <td class="d-none d-md-table-cell">{{ user.lastSignInIp }}</td>
+            <td class="d-none d-md-table-cell">
+              {{ $minifyUpdatedAt(user.updatedAt) }}
+            </td>
+            <td class="object-actions text-right">
+              <ObjectActions :user="user" />
             </td>
           </tr>
         </tbody>
@@ -80,7 +91,6 @@ export default {
   },
   data({ users }) {
     return {
-      selectedRow: 0,
       selectedRows: [],
       usersArray: users.toArray()
     };

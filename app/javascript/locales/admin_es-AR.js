@@ -248,6 +248,7 @@ export default {
         file: "Ficha",
         email: "Correo electrónico",
         lastSignInAt: "Último inicio de sesión",
+        updatedAt: "Actualizado",
         lastSignInIp: "Última dirección IP",
         groups: "Grupos",
         supervisor: "Supervisor"

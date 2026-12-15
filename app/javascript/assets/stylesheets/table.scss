@@ -1,32 +1,14 @@
 @import "@/assets/stylesheets/_variables.scss";
 
-.theme--light.v-data-table > .v-data-table__wrapper > table {
-  thead {
-    background: $primary-color;
-
-    tr > th {
-      color: white;
-      font-size: 14px;
-      font-weight: 600;
-    }
-  }
-
-  tbody > tr {
-    &:hover {
-      background-color: rgba(0, 177, 199, 0.1) !important;
-    }
-
-    &:last-child > td {
-      border-bottom: thin solid rgba(0, 0, 0, 0.12);
-    }
-  }
+:deep(.v-table thead th) {
+  background: $primary-color;
+  color: white !important;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-// ::v-deep .v-data-table > .v-data-table__wrapper > table {
-//   border-spacing: 0px 10px;
-// }
-
-:deep(tbody tr:hover) {
+:deep(.v-table tbody tr:hover) {
+  background-color: rgba(0, 177, 199, 0.1);
   cursor: pointer;
 }
 
@@ -36,5 +18,5 @@
 
 // FIXME
 td.object-actions {
-  width: 200px;
+  white-space: nowrap;
 }

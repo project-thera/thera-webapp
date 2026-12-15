@@ -14,9 +14,9 @@
         <!-- <v-img class="mx-2 brand-logo" contain :src="Logo" /> -->
       </router-link>
 
-      <v-spacer />
+      <div id="page-title" class="page-title"></div>
 
-      <div id="search-input"></div>
+      <div id="search-input" class="search-slot"></div>
 
       <v-spacer />
 
@@ -63,8 +63,39 @@ $header-height: 64px;
 // }
 
 :deep(.v-toolbar__content) {
+  align-items: center;
   padding-bottom: 0;
   padding-top: 0;
+}
+
+.search-slot {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  max-width: 650px;
+  min-width: 0;
+  margin-left: 16px;
+}
+
+.page-title {
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-left: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:deep(#user-menu) {
+  display: flex;
+  align-items: center;
+  height: 64px;
+}
+
+:deep(#user-menu .v-btn) {
+  width: 48px;
+  height: 48px;
 }
 
 .brand {

@@ -1,5 +1,5 @@
 <template>
-  <div class="actions d-flex justify-space-between pb-2">
+  <div class="actions d-flex flex-wrap align-center justify-space-between ga-2 pb-2">
     <div>
       <div>
         <template v-if="$slots['batch-actions']">

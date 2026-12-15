@@ -1,6 +1,6 @@
 <template>
   <div class="pt-8">
-    <v-tabs v-model="tab">
+    <v-tabs v-model="tab" show-arrows>
       <v-tab
         v-for="item in Object.keys(tabToComponent)"
         :key="item"
