@@ -44,7 +44,7 @@
       <v-divider />
       <template #append>
         <div class="px-5 py-1">
-          <v-btn rounded variant="text" class="text-lowercase">v0.5.0</v-btn> <!-- x-release-please-version -->
+          <v-btn rounded variant="text" class="text-lowercase">v0.6.0</v-btn> <!-- x-release-please-version -->
           <v-btn icon class="float-right">
             <v-icon icon="$helpCircleOutline"></v-icon>
           </v-btn>
