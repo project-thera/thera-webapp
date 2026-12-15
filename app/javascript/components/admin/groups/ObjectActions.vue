@@ -6,7 +6,7 @@
       :to="{ name: 'admin-groups-edit', params: { id: group.id } }"
       :title="$t('views.actions.edit')"
     >
-      <v-icon>{{ $vuetify.icons.values.pencil }}</v-icon>
+      <v-icon icon="$pencil"></v-icon>
     </v-btn>
 
     <ResourceActionButton
@@ -16,7 +16,7 @@
       :message="$t('views.groups.discard.notice', { group: group.name })"
       action="discard"
     >
-      <v-icon>{{ $vuetify.icons.values.deleteOutline }}</v-icon>
+      <v-icon icon="$deleteOutline"></v-icon>
     </ResourceActionButton>
 
     <ResourceActionButton
@@ -26,7 +26,7 @@
       :message="$t('views.groups.undiscard.notice', { group: group.name })"
       action="undiscard"
     >
-      <v-icon>{{ $vuetify.icons.values.deleteRestore }}</v-icon>
+      <v-icon icon="$deleteRestore"></v-icon>
     </ResourceActionButton>
 
     <ResourceActionButton
@@ -36,7 +36,7 @@
       :message="$t('views.actions.destroy')"
       action="destroy"
     >
-      <v-icon>{{ $vuetify.icons.values.deleteForeverOutline }}</v-icon>
+      <v-icon icon="$deleteForeverOutline"></v-icon>
     </ResourceActionButton>
   </div>
 </template>

@@ -17,7 +17,7 @@
     </v-col>
 
     <v-col cols="12">
-      <v-simple-table>
+      <v-table>
         <thead>
           <tr>
             <th>id</th>
@@ -49,9 +49,7 @@
             </td> -->
             <td>#{{ group.id }}</td>
             <td>
-              <v-icon v-if="group.discarded">{{
-                $vuetify.icons.values.delete
-              }}</v-icon>
+              <v-icon v-if="group.discarded" icon="$delete"></v-icon>
               {{ group.name }}
             </td>
             <td class="object-actions text-right d-none d-md-table-cell">
@@ -70,7 +68,7 @@
             </td>
           </tr>
         </tbody>
-      </v-simple-table>
+      </v-table>
     </v-col>
   </div>
 </template>
@@ -100,7 +98,7 @@ export default {
       allSelected ? this.selectAll() : (this.selectedRows = [])
     );
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$bus.$off("toggle-select-all");
   },
   methods: {

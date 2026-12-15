@@ -15,9 +15,7 @@
             :title="$t('views.actions.edit')"
             @click="makeEditable"
           >
-            <v-icon>
-              {{ $vuetify.icons.values.pencil }}
-            </v-icon>
+            <v-icon icon="$pencil"></v-icon>
           </v-btn>
         </div>
         <template v-if="editing">

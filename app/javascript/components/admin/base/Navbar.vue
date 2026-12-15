@@ -1,16 +1,14 @@
 <template>
   <div>
-    <v-app-bar app>
+    <v-app-bar>
       <v-app-bar-nav-icon
-        tile
-        x-large
-        class="white--text hidden-lg-and-up"
+        class="text-white d-lg-none"
+        size="x-large"
         :ripple="false"
+        icon="$menu"
         :title="$t('views.actions.menu')"
         @click="drawer = !drawer"
-      >
-        <v-icon>{{ $vuetify.icons.values.menu }}</v-icon>
-      </v-app-bar-nav-icon>
+      />
 
       <router-link v-if="!lgAndUp" to="/admin/usuarios">
         <!-- <v-img class="mx-2 brand-logo" contain :src="Logo" /> -->
@@ -18,7 +16,7 @@
 
       <v-spacer />
 
-      <portal-target name="search-input" />
+      <div id="search-input"></div>
 
       <v-spacer />
 
@@ -42,7 +40,7 @@ export default {
   },
   computed: {
     lgAndUp() {
-      return this.$vuetify.breakpoint.lgAndUp;
+      return this.$vuetify.display.lgAndUp;
     }
   }
 };
@@ -64,7 +62,7 @@ $header-height: 64px;
 //   height: $header-height;
 // }
 
-::v-deep .v-toolbar__content {
+:deep(.v-toolbar__content) {
   padding-bottom: 0;
   padding-top: 0;
 }
@@ -80,19 +78,19 @@ $header-height: 64px;
   height: 62px;
 }
 
-::v-deep .v-toolbar__content > .v-btn.v-btn--icon:first-child {
+:deep(.v-toolbar__content > .v-btn.v-btn--icon:first-child) {
   margin-left: -16px;
 }
 
-::v-deep .v-toolbar__content > .v-btn.v-btn--icon:last-child {
+:deep(.v-toolbar__content > .v-btn.v-btn--icon:last-child) {
   margin-right: -16px;
 }
 
-::v-deep .v-btn--icon:hover {
+:deep(.v-btn--icon:hover) {
   background-color: rgba(0, 0, 0, 0.3);
 }
 
-::v-deep .v-btn--icon.v-size--x-large {
+:deep(.v-btn--icon.v-btn--size-x-large) {
   height: 100%;
   //Los botones son cuadrados
   width: $header-height;

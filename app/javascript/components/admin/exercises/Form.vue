@@ -1,26 +1,25 @@
 <template>
-  <ValidationObserver ref="form" v-slot="{ handleSubmit }">
+  <Form ref="form" v-slot="{ handleSubmit }">
     <v-form @submit.prevent="handleSubmit(onSubmit)">
       <v-container fluid>
         <v-row>
           <v-col cols="12" md="6">
-            <ValidationProvider
-              v-slot="{ errors }"
+            <Field
+              name="exerciseType"
               rules="required"
-              vid="exerciseType"
+              v-model="object.exerciseType"
+              v-slot="{ componentField, errors }"
             >
               <v-btn-toggle
                 v-for="exerciseType in exerciseTypeOptions"
                 :key="exerciseType.value"
-                v-model="object.exerciseType"
+                v-bind="componentField"
                 :error-messages="errors"
-                @change="resetExerciseSteps"
+                @update:model-value="resetExerciseSteps"
               >
                 <v-btn :value="exerciseType.value">
                   <span>{{ exerciseType.text }}</span>
-                  <v-icon right>
-                    {{ exerciseTypeIcon[exerciseType.value] }}
-                  </v-icon>
+                  <v-icon :icon="exerciseTypeIcon[exerciseType.value]" />
                 </v-btn>
               </v-btn-toggle>
               <div class="v-messages theme--light error--text" role="alert">
@@ -30,19 +29,19 @@
                   </div>
                 </div>
               </div>
-            </ValidationProvider>
+            </Field>
           </v-col>
         </v-row>
 
         <v-row>
           <v-col cols="12" md="6">
-            <ValidationProvider v-slot="{ errors }" rules="required" vid="name">
+            <Field name="name" rules="required" v-model="object.name" v-slot="{ componentField, errors }">
               <v-text-field
-                v-model="object.name"
+                v-bind="componentField"
                 :label="$t('attributes.exercise.name')"
                 :error-messages="errors"
               />
-            </ValidationProvider>
+            </Field>
           </v-col>
         </v-row>
         <!--
@@ -55,22 +54,18 @@
                 :error-messages="errors"
                 @change="resetExerciseSteps"
               />
-            </ValidationProvider>
+            </Field>
           </v-col>
           -->
         <v-row>
           <v-col cols="12" md="6">
-            <ValidationProvider
-              v-slot="{ errors }"
-              rules="required"
-              vid="description"
-            >
+            <Field name="description" rules="required" v-model="object.description" v-slot="{ componentField, errors }">
               <v-textarea
-                v-model="object.description"
+                v-bind="componentField"
                 :label="$t('attributes.exercise.description')"
                 :error-messages="errors"
               />
-            </ValidationProvider>
+            </Field>
           </v-col>
         </v-row>
 
@@ -87,8 +82,7 @@
                 elevation="0"
                 @click="addExerciseStep"
               >
-                <v-icon left small>{{ $vuetify.icons.values.plus }}</v-icon
-                >{{ $t("views.exercises.form.addExerciseStep") }}
+                <v-icon icon="$plus" start />{{ $t("views.exercises.form.addExerciseStep") }}
               </v-btn>
             </v-col>
           </v-row>
@@ -105,17 +99,13 @@
                   :fields="stepFields"
                 >
                   <v-tooltip bottom>
-                    <template #activator="{ on, attrs }">
+                    <template #activator="{ props }">
                       <v-btn
                         class="ma-4"
-                        icon
-                        v-bind="attrs"
-                        v-on="on"
+                        icon v-bind="props"
                         @click="removeExerciseStep(index)"
                       >
-                        <v-icon color="dark-grey">{{
-                          $vuetify.icons.values.delete
-                        }}</v-icon>
+                        <v-icon color="dark-grey" icon="$delete"></v-icon>
                       </v-btn>
                     </template>
                     <span>{{
@@ -136,7 +126,7 @@
         </v-row>
       </v-container>
     </v-form>
-  </ValidationObserver>
+  </Form>
 </template>
 
 <script>
@@ -193,9 +183,9 @@ export default {
       exerciseTypeGoalOptions,
       exerciseTypeStepFields,
       exerciseTypeIcon: {
-        blow: instance.$vuetify.icons.values.weatherWindy,
-        speech: instance.$vuetify.icons.values.microphone,
-        classification: instance.$vuetify.icons.values.faceRecognition
+        blow: "$weatherWindy",
+        speech: "$microphone",
+        classification: "$faceRecognition"
       }
     };
   },
@@ -215,8 +205,11 @@ export default {
       this.exerciseStepsAttributes.splice(index, index);
     },
     async onSubmit() {
+      const { valid } = await this.$refs.form.validate();
+      if (!valid) return;
+
       this.loading = true;
-      if (this.$refs.form.validate()) {
+      if (valid) {
         this.exercise.assignAttributes({
           ...this.object,
           steps: JSON.stringify(this.exerciseStepsAttributes)

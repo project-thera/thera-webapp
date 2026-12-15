@@ -17,7 +17,7 @@
     </v-col>
 
     <v-col cols="12">
-      <v-simple-table>
+      <v-table>
         <thead>
           <tr>
             <th>{{ $t("attributes.user.fullname") }}</th>
@@ -42,9 +42,7 @@
             "
           >
             <td>
-              <v-icon v-if="patient.discarded">{{
-                $vuetify.icons.values.delete
-              }}</v-icon>
+              <v-icon v-if="patient.discarded" icon="$delete"></v-icon>
               {{ patient.fullname }}
             </td>
             <td>
@@ -68,7 +66,7 @@
             </td>
           </tr>
         </tbody>
-      </v-simple-table>
+      </v-table>
     </v-col>
   </div>
 </template>
@@ -98,7 +96,7 @@ export default {
       allSelected ? this.selectAll() : (this.selectedRows = [])
     );
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$bus.$off("toggle-select-all");
   },
   methods: {

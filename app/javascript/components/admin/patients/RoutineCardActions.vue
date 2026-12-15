@@ -11,7 +11,7 @@
         })
       "
     >
-      <v-icon big>{{ $vuetify.icons.values.eye }}</v-icon>
+      <v-icon size="large" icon="$eye"></v-icon>
     </v-btn>
 
     <ResourceActionButton
@@ -25,7 +25,7 @@
       "
       action="discard"
     >
-      <v-icon medium>{{ $vuetify.icons.values.archiveArrowDown }}</v-icon>
+      <v-icon icon="$archiveArrowDown"></v-icon>
     </ResourceActionButton>
 
     <ResourceActionButton
@@ -39,7 +39,7 @@
       "
       action="undiscard"
     >
-      <v-icon medium>{{ $vuetify.icons.values.archiveArrowUp }}</v-icon>
+      <v-icon icon="$archiveArrowUp"></v-icon>
     </ResourceActionButton>
 
     <ResourceActionButton
@@ -53,7 +53,7 @@
       "
       action="destroy"
     >
-      <v-icon medium>{{ $vuetify.icons.values.deleteForever }}</v-icon>
+      <v-icon icon="$deleteForever"></v-icon>
     </ResourceActionButton>
   </v-card-actions>
 </template>

@@ -16,7 +16,7 @@
           })
         "
       >
-        <v-icon>{{ $vuetify.icons.values.plus }}</v-icon>
+        <v-icon icon="$plus"></v-icon>
         Agregar Rutina
       </v-btn>
 

@@ -1,13 +1,13 @@
 <template>
   <div>
-    <portal to="search-input">
+    <Teleport to="#search-input">
       <SearchInput
         route="admin-users"
         :placeholder="$t('views.users.index.search')"
         search-param="usernameOrEmailOrFullnameCont"
         :filters="$store.state.filters.adminUsers"
       />
-    </portal>
+    </Teleport>
 
     <h1 class="pb-4">
       {{ $t("views.users.index.title") }}
@@ -43,7 +43,7 @@ export default {
   mounted() {
     this.$bus.$on("update:resource", () => this.loadUsers());
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$bus.$off("update:resource");
   },
   methods: {

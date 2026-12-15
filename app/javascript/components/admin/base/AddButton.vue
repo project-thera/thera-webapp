@@ -1,7 +1,6 @@
 <template>
   <v-btn tile color="success" :to="to">
-    <v-icon left>{{ $vuetify.icons.values.plus }}</v-icon
-    >{{ text }}
+    <v-icon icon="$plus" start></v-icon>{{ text }}
   </v-btn>
 </template>
 
