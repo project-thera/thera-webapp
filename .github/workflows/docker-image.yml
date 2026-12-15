@@ -1,18 +1,21 @@
 name: Docker Image CI
 
 on:
-  # push:
-  #   branches: [ main ]
-  # pull_request:
-  #   branches: [ main ]
+  push:
+    branches: [ main ]
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: Image tag to publish. This run does not move latest.
+        description: Image tag to publish.
         required: true
         type: string
+      promote_latest:
+        description: Also move latest to this tag.
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -99,18 +102,28 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
           INPUT_TAG: ${{ inputs.tag }}
+          PROMOTE_LATEST: ${{ inputs.promote_latest }}
+          COMMIT_SHA: ${{ github.sha }}
         run: |
           set -eu
           tags=()
-          if [ "$EVENT_NAME" = "release" ]; then
-            tags+=(-t "${IMAGE_NAME}:${RELEASE_TAG}" -t "${IMAGE_NAME}:latest")
-          else
-            case "$INPUT_TAG" in
+          reject_tag() {
+            case "$1" in
               ""|latest|*/*|*" "*|*"'"*)
-                echo "Manual tag must be a single image tag other than latest." >&2
+                echo "Image tag must be a single tag other than latest." >&2
                 exit 1
                 ;;
             esac
+          }
+          if [ "$EVENT_NAME" = "release" ]; then
+            tags+=(-t "${IMAGE_NAME}:${RELEASE_TAG}" -t "${IMAGE_NAME}:latest")
+          elif [ "$EVENT_NAME" = "push" ]; then
+            tags+=(-t "${IMAGE_NAME}:${COMMIT_SHA}")
+          elif [ "$PROMOTE_LATEST" = "true" ]; then
+            reject_tag "$INPUT_TAG"
+            tags+=(-t "${IMAGE_NAME}:${INPUT_TAG}" -t "${IMAGE_NAME}:latest")
+          else
+            reject_tag "$INPUT_TAG"
             tags+=(-t "${IMAGE_NAME}:${INPUT_TAG}")
           fi
           images=()

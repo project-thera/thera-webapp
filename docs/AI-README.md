@@ -47,3 +47,5 @@ The message is one line:
 3. Mark a breaking change with `!` before the colon: `feat(api)!: drop xml responses`.
 4. Write the description as an imperative phrase.
 5. The message is done when it is that single line. Put the summary and the test plan in the pull request, using `.github/PULL_REQUEST_TEMPLATE.md`.
+
+Release Please on `main` reads these messages. `feat` bumps the minor version, `fix` bumps the patch version, and `!` bumps the major version. `chore` does not bump the version.
