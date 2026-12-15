@@ -32,7 +32,7 @@ services:
     ports:
       - 3000:3000
 
-  webpacker:
+  assets:
     <<: *web
     command: yarn build --watch
     environment:
