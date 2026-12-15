@@ -76,7 +76,7 @@ export default {
   mounted() {
     this.$bus.$on("update:resource", () => this.loadPatientVideos(this.page));
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$bus.$off("update:resource");
   },
   async created() {

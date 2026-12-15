@@ -1,14 +1,12 @@
 <template>
-  <v-menu offset-y>
-    <template #activator="{ on }">
-      <v-btn icon title="Más acciones" v-on="on">
-        <v-icon>{{ $vuetify.icons.values.dotsVertical }}</v-icon>
+  <v-menu>
+    <template #activator="{ props }">
+      <v-btn icon title="Más acciones" v-bind="props">
+        <v-icon icon="$dotsVertical"></v-icon>
       </v-btn>
     </template>
-    <v-list dense>
-      <v-list-item-group>
-        <slot />
-      </v-list-item-group>
+    <v-list density="compact">
+      <slot />
     </v-list>
   </v-menu>
 </template>

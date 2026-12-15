@@ -5,7 +5,7 @@
         <template v-if="$slots['batch-actions']">
           <input type="checkbox" @change="selectAll" />
 
-          <ListMenu :icon="$vuetify.icons.values.chevronDown">
+          <ListMenu icon="$chevronDown">
             <slot name="batch-actions" />
           </ListMenu>
         </template>
@@ -31,52 +31,52 @@
           Mostrando {{ startItem }}-{{ endItem }} de {{ recordCount }} registros
         </span>
         <v-btn icon class="mx-1" :disabled="!hasPrev" @click="prev">
-          <v-icon>{{ $vuetify.icons.values.chevronLeft }}</v-icon>
+          <v-icon icon="$chevronLeft"></v-icon>
         </v-btn>
         <v-btn icon class="mx-1" :disabled="!hasNext" @click="next">
-          <v-icon>{{ $vuetify.icons.values.chevronRight }}</v-icon>
+          <v-icon icon="$chevronRight"></v-icon>
         </v-btn>
 
-        <v-menu :close-on-content-click="false" offset-y>
-          <template #activator="{ on }">
+        <v-menu :close-on-content-click="false">
+          <template #activator="{ props }">
             <v-btn
               icon
               small
               title="Ir a la página"
               :disabled="totalPages == 1"
-              v-on="on"
+              v-bind="props"
             >
-              <v-icon>{{ $vuetify.icons.values.fileFind }}</v-icon>
+              <v-icon icon="$fileFind"></v-icon>
             </v-btn>
           </template>
           <v-card>
-            <ValidationObserver v-slot="{ invalid }">
+            <Form v-slot="{ meta }">
               <v-card-text>
-                <ValidationProvider
-                  v-slot="{ errors }"
-                  :rules="
-                    `required|numeric|min_value:1|max_value:${totalPages}`
-                  "
+                <Field
+                  name="page"
+                  v-model="page"
+                  :rules="`required|numeric|min_value:1|max_value:${totalPages}`"
+                  v-slot="{ componentField, errors }"
                 >
                   <v-text-field
-                    v-model="page"
+                    v-bind="componentField"
                     type="number"
                     label="Página"
                     :error-messages="errors"
                   />
-                </ValidationProvider>
+                </Field>
               </v-card-text>
               <v-card-actions>
                 <v-btn
-                  text
-                  :disabled="invalid"
+                  variant="text"
+                  :disabled="!meta.valid"
                   color="primary"
                   @click="goToPage"
                 >
                   IR
                 </v-btn>
               </v-card-actions>
-            </ValidationObserver>
+            </Form>
           </v-card>
         </v-menu>
       </template>

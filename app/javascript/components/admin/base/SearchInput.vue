@@ -1,20 +1,18 @@
 <template>
-  <div id="search-input" align="center" class="mt-7">
+  <div class="search-input mt-7">
     <v-text-field
       v-model="search"
-      :prepend-inner-icon="$vuetify.icons.values.magnify"
+      prepend-inner-icon="$magnify"
+      variant="solo"
+      bg-color="white"
       :placeholder="placeholder"
-      background-color="white"
-      solo
       @click:prepend-inner="onSearch"
       @click:clear="onClear"
-      @keyup.native.enter="onSearch"
+      @keyup.enter="onSearch"
     >
       <template #append>
-        <v-btn v-if="showClear" icon small @click="onClear">
-          <v-icon x-medium>
-            {{ $vuetify.icons.values.close }}
-          </v-icon>
+        <v-btn v-if="showClear" icon size="small" @click="onClear">
+          <v-icon size="large" icon="$close"></v-icon>
         </v-btn>
         <slot name="append" />
         <template v-if="$slots.default">
@@ -73,7 +71,7 @@ export default {
       );
     },
     smAndUp() {
-      return this.$vuetify.breakpoint.smAndUp;
+      return this.$vuetify.display.smAndUp;
     }
   },
   watch: {
@@ -99,7 +97,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-#search-input {
+.search-input {
   width: 650px;
   position: relative;
 

@@ -1,9 +1,9 @@
 <template>
   <div id="user-menu" align="center">
-    <v-menu attach="#user-menu" tile left offset-y>
-      <template #activator="{ on }">
-        <v-btn icon x-large tile class="white--text" :ripple="false" v-on="on">
-          <v-icon>{{ $vuetify.icons.values.accountCircle }}</v-icon>
+    <v-menu attach="#user-menu" location="bottom end">
+      <template #activator="{ props }">
+        <v-btn icon size="x-large" class="text-white" :ripple="false" v-bind="props">
+          <v-icon icon="$accountCircle"></v-icon>
         </v-btn>
       </template>
 
@@ -24,14 +24,10 @@
           data-no-turbolink="true"
           :href="signOutUrl"
         >
-          <v-list-item-action tile class="mr-2">
-            <v-icon color="grey darken-1">
-              {{ $vuetify.icons.values.exitToApp }}
-            </v-icon>
-          </v-list-item-action>
-          <v-list-item-content>
-            <v-list-item-title> Cerrar sesión </v-list-item-title>
-          </v-list-item-content>
+          <template #prepend>
+            <v-icon icon="$exitToApp"></v-icon>
+          </template>
+          <v-list-item-title>Cerrar sesión</v-list-item-title>
         </v-list-item>
       </v-list>
     </v-menu>

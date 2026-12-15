@@ -92,7 +92,7 @@ export default {
   mounted() {
     this.$bus.$on("update:resource", () => this.loadRoutines(this.page));
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$bus.$off("update:resource");
   },
   async created() {

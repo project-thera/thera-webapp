@@ -1,32 +1,26 @@
 <template>
-  <v-row class="fill-height">
+  <v-row class="h-100">
     <v-col>
       <v-sheet height="64">
         <v-toolbar flat>
-          <v-btn outlined class="mr-4" color="grey darken-2" @click="setToday">
+          <v-btn variant="outlined" class="mr-4" color="grey darken-2" @click="setToday">
             Hoy
           </v-btn>
           <v-btn fab text small color="grey darken-2" @click="prev">
-            <v-icon>
-              {{ $vuetify.icons.values.chevronLeft }}
-            </v-icon>
+            <v-icon icon="$chevronLeft"></v-icon>
           </v-btn>
           <v-btn fab text small color="grey darken-2" @click="next">
-            <v-icon>
-              {{ $vuetify.icons.values.chevronRight }}
-            </v-icon>
+            <v-icon icon="$chevronRight"></v-icon>
           </v-btn>
           <v-toolbar-title v-if="$refs.calendar">
             {{ $refs.calendar.title }}
           </v-toolbar-title>
           <v-spacer></v-spacer>
           <v-menu bottom right>
-            <template #activator="{ on, attrs }">
-              <v-btn outlined color="grey darken-2" v-bind="attrs" v-on="on">
+            <template #activator="{ props }">
+              <v-btn variant="outlined" color="grey darken-2" v-bind="props">
                 <span>{{ typeToLabel[type] }}</span>
-                <v-icon right>
-                  {{ $vuetify.icons.values.menuDown }}
-                </v-icon>
+                <v-icon right icon="$menuDown"></v-icon>
               </v-btn>
             </template>
             <v-list>
@@ -78,30 +72,24 @@
                     :key="routineIntentExercise.id"
                     :style="{ minHeight: '28px' }"
                   >
-                    <v-list-item-content class="pa-0">
-                      <v-list-item-title>
+                    <v-list-item-title>
                         <template
                           v-if="routineIntentExercise.status === 'completed'"
                         >
-                          <v-icon color="green" title="Completado">
-                            {{ $vuetify.icons.values.check }}
-                          </v-icon>
+                          <v-icon color="green" title="Completado" icon="$check"></v-icon>
                         </template>
                         <template v-else>
-                          <v-icon title="Salteado">
-                            {{ $vuetify.icons.values.skipNext }}
-                          </v-icon>
+                          <v-icon title="Salteado" icon="$skipNext"></v-icon>
                         </template>
                         {{
                           routineIntentExercise.exercise().name
                         }}</v-list-item-title
                       >
-                    </v-list-item-content>
                   </v-list-item>
                 </v-list>
               </v-card-text>
               <v-card-actions>
-                <v-btn text color="secondary" @click="selectedOpen = false">
+                <v-btn variant="text" color="secondary" @click="selectedOpen = false">
                   Cerrar
                 </v-btn>
               </v-card-actions>

@@ -1,57 +1,60 @@
 <template>
-  <fragment>
-    <v-card class="d-flex pa-4 ma-2" outlined>
+    <v-card class="d-flex pa-4 ma-2" variant="outlined">
       <v-row>
         <v-col v-if="fields.includes('goal')" cols="12" md="6">
           <template v-if="goals">
-            <ValidationProvider v-slot="{ errors }" rules="required" vid="goal">
+            <Field name="goal" rules="required" v-model="attributes.goal" v-slot="{ componentField, errors }">
               <v-select
-                v-model="attributes.goal"
+                v-bind="componentField"
                 :items="goals"
+                item-title="text"
+                item-value="value"
                 :label="$t('attributes.exerciseStep.goal')"
                 :error-messages="errors"
               />
-            </ValidationProvider>
+            </Field>
           </template>
           <template v-else>
-            <ValidationProvider v-slot="{ errors }" rules="required" vid="goal">
+            <Field name="goal" rules="required" v-model="attributes.goal" v-slot="{ componentField, errors }">
               <v-text-field
-                v-model="attributes.goal"
+                v-bind="componentField"
                 :label="$t('attributes.exerciseStep.goal')"
                 :error-messages="errors"
               />
-            </ValidationProvider>
+            </Field>
           </template>
         </v-col>
 
         <v-col v-if="fields.includes('time')" cols="12" md="6">
-          <ValidationProvider
-            v-slot="{ errors }"
+          <Field
+            name="time"
             rules="required|min_value:1000|integer"
-            vid="time"
+            v-model="attributes.time"
+            v-slot="{ componentField, errors }"
           >
             <v-text-field
-              v-model="attributes.time"
+              v-bind="componentField"
               type="number"
               :label="$t('attributes.exerciseStep.time')"
               :error-messages="errors"
             />
-          </ValidationProvider>
+          </Field>
         </v-col>
 
         <v-col v-if="fields.includes('image')" cols="12" md="6">
-          <ValidationProvider
-            v-slot="{ validate, errors }"
+          <Field
+            name="image"
             :rules="`mimes:${mimes}|size:40`"
-            vid="image"
+            v-slot="{ validate, errors, componentField }"
           >
             <v-row>
               <v-col cols="8">
                 <v-file-input
+                  v-bind="componentField"
                   :accept="mimes"
                   :label="$t('attributes.exerciseStep.image')"
                   :error-messages="errors"
-                  @change="
+                  @update:model-value="
                     file => {
                       $setFileData(file, attributes, 'image', validate);
                     }
@@ -64,12 +67,11 @@
                 </template>
               </v-col>
             </v-row>
-          </ValidationProvider>
+          </Field>
         </v-col>
       </v-row>
       <slot />
     </v-card>
-  </fragment>
 </template>
 
 <script>

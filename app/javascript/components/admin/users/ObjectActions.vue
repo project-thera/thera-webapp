@@ -8,7 +8,7 @@
         $router.push({ name: 'admin-users-edit', params: { id: user.id } })
       "
     >
-      <v-icon medium>{{ $vuetify.icons.values.pencil }}</v-icon>
+      <v-icon icon="$pencil"></v-icon>
     </v-btn>
 
     <ResourceActionButton
@@ -18,7 +18,7 @@
       :message="$t('views.users.discard.notice', { user: user.name })"
       action="discard"
     >
-      <v-icon>{{ $vuetify.icons.values.delete }}</v-icon>
+      <v-icon icon="$delete"></v-icon>
     </ResourceActionButton>
 
     <ResourceActionButton
@@ -28,7 +28,7 @@
       :message="$t('views.users.undiscard.notice', { user: user.username })"
       action="undiscard"
     >
-      <v-icon>{{ $vuetify.icons.values.deleteRestore }}</v-icon>
+      <v-icon icon="$deleteRestore"></v-icon>
     </ResourceActionButton>
 
     <ResourceActionButton
@@ -38,7 +38,7 @@
       :message="$t('views.users.destroy.notice', { user: user.name })"
       action="destroy"
     >
-      <v-icon>{{ $vuetify.icons.values.deleteForever }}</v-icon>
+      <v-icon icon="$deleteForever"></v-icon>
     </ResourceActionButton>
   </div>
 </template>

@@ -26,7 +26,7 @@
 //   border-spacing: 0px 10px;
 // }
 
-::v-deep tbody tr:hover {
+:deep(tbody tr:hover) {
   cursor: pointer;
 }
 

@@ -4,13 +4,13 @@
       <v-tab
         v-for="item in Object.keys(tabToComponent)"
         :key="item"
-        :href="`#${item}`"
+        :value="item"
       >
         {{ item }}
       </v-tab>
     </v-tabs>
-    <v-tabs-items v-model="tab">
-      <v-tab-item
+    <v-window v-model="tab">
+      <v-window-item
         v-for="item in Object.keys(tabToComponent)"
         :key="item"
         :value="item"
@@ -18,8 +18,8 @@
         <v-card flat class="pa-2">
           <component :is="tabToComponent[item]" :patient="patient" />
         </v-card>
-      </v-tab-item>
-    </v-tabs-items>
+      </v-window-item>
+    </v-window>
   </div>
 </template>
 

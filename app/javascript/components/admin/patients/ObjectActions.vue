@@ -11,7 +11,7 @@
         })
       "
     >
-      <v-icon medium>{{ $vuetify.icons.values.eye }}</v-icon>
+      <v-icon icon="$eye"></v-icon>
     </v-btn>
 
     <ResourceActionButton
@@ -25,7 +25,7 @@
       "
       action="start_supervision"
     >
-      <v-icon medium>{{ $vuetify.icons.values.accountPlus }}</v-icon>
+      <v-icon icon="$accountPlus"></v-icon>
     </ResourceActionButton>
 
     <ResourceActionButton
@@ -39,7 +39,7 @@
       "
       action="stop_supervision"
     >
-      <v-icon medium>{{ $vuetify.icons.values.accountMinus }}</v-icon>
+      <v-icon icon="$accountMinus"></v-icon>
     </ResourceActionButton>
   </div>
 </template>

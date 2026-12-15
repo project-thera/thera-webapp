@@ -1,37 +1,29 @@
 <template>
   <div>
-    <ValidationObserver ref="form" v-slot="{ handleSubmit }">
+    <Form ref="form" v-slot="{ handleSubmit }">
       <v-form @submit.prevent="handleSubmit(onSubmit)">
         <v-container fluid>
           <v-row>
             <v-col cols="12" md="6">
-              <ValidationProvider
-                v-slot="{ errors }"
-                rules="required"
-                vid="name"
-              >
+              <Field name="name" rules="required" v-model="object.name" v-slot="{ componentField, errors }">
                 <v-text-field
-                  v-model="object.name"
+                  v-bind="componentField"
                   :label="$t('attributes.routine.name')"
                   :error-messages="errors"
                 />
-              </ValidationProvider>
+              </Field>
             </v-col>
           </v-row>
           <v-row>
             <v-col cols="12" md="6">
-              <ValidationProvider
-                v-slot="{ errors }"
-                rules="required|min_value:1|integer"
-                vid="dailyLimit"
-              >
+              <Field name="dailyLimit" rules="required|min_value:1|integer" v-model="object.dailyLimit" v-slot="{ componentField, errors }">
                 <v-text-field
-                  v-model="object.dailyLimit"
+                  v-bind="componentField"
                   type="number"
                   :label="$t('attributes.routine.dailyLimit')"
                   :error-messages="errors"
                 />
-              </ValidationProvider>
+              </Field>
             </v-col>
           </v-row>
           <v-row no-gutters>
@@ -47,8 +39,7 @@
                 elevation="0"
                 @click="addRoutineExercise"
               >
-                <v-icon left small>{{ $vuetify.icons.values.plus }}</v-icon
-                >{{ $t("views.patients.addRoutineForm.addRoutineExercise") }}
+                <v-icon icon="$plus" start />{{ $t("views.patients.addRoutineForm.addRoutineExercise") }}
               </v-btn>
             </v-col>
           </v-row>
@@ -65,17 +56,13 @@
                     :exercises="exercises"
                   >
                     <v-tooltip bottom>
-                      <template #activator="{ on, attrs }">
+                      <template #activator="{ props }">
                         <v-btn
                           class="ma-4"
-                          icon
-                          v-bind="attrs"
-                          v-on="on"
+                          icon v-bind="props"
                           @click="removeRoutineExercise(index)"
                         >
-                          <v-icon color="dark-grey">{{
-                            $vuetify.icons.values.delete
-                          }}</v-icon>
+                          <v-icon color="dark-grey" icon="$delete"></v-icon>
                         </v-btn>
                       </template>
                       <span>{{
@@ -97,12 +84,11 @@
           </v-row>
         </v-container>
       </v-form>
-    </ValidationObserver>
+    </Form>
   </div>
 </template>
 
 <script>
-import Vue from "vue";
 import RoutineExerciseForm from "./RoutineExerciseForm";
 
 import User from "@/resources/User";
@@ -154,7 +140,7 @@ export default {
       );
     },
     removeRoutineExercise(index) {
-      Vue.set(this.routineExercisesAttributes[index], "_destroy", 1);
+      this.routineExercisesAttributes[index]._destroy = 1;
     },
     // TODO move to ajax request
     async loadExercises() {
@@ -163,7 +149,8 @@ export default {
     },
     async onSubmit() {
       this.loading = true;
-      if (this.$refs.form.validate()) {
+      const { valid } = await this.$refs.form.validate();
+      if (valid) {
         this.routine.assignAttributes({
           ...this.object,
           routineExercisesAttributes: this.routineExercisesAttributes

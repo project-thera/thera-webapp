@@ -1,54 +1,54 @@
 <template>
   <div>
-    <ValidationObserver ref="form" v-slot="{ handleSubmit }">
+    <Form ref="form" v-slot="{ handleSubmit }">
       <v-form @submit.prevent="handleSubmit(onSubmit)">
         <v-container fluid>
           <v-row no-gutters>
             <v-col cols="12">
-              <ValidationProvider v-slot="{ errors }" vid="username">
+              <Field name="username" v-model="object.username" v-slot="{ componentField, errors }">
                 <v-text-field
-                  v-model="object.username"
+                  v-bind="componentField"
                   :label="$t('attributes.user.username')"
                   required
                   :error-messages="errors"
                 />
-              </ValidationProvider>
+              </Field>
             </v-col>
             <v-col cols="12">
-              <ValidationProvider v-slot="{ errors }" vid="fullname">
+              <Field name="fullname" v-model="object.fullname" v-slot="{ componentField, errors }">
                 <v-text-field
-                  v-model="object.fullname"
+                  v-bind="componentField"
                   :label="$t('attributes.user.fullname')"
                   :error-messages="errors"
                 />
-              </ValidationProvider>
+              </Field>
             </v-col>
             <v-col cols="12">
-              <ValidationProvider v-slot="{ errors }" vid="email">
+              <Field name="email" v-model="object.email" rules="email" v-slot="{ componentField, errors }">
                 <v-text-field
-                  v-model="object.email"
+                  v-bind="componentField"
                   :label="$t('attributes.user.email')"
                   :error-messages="errors"
                 />
-              </ValidationProvider>
+              </Field>
             </v-col>
           </v-row>
           <v-row>
             <v-col cols="12">
-              <ValidationProvider v-slot="{ errors }" vid="groupIds">
+              <Field name="groupIds" v-model="object.groupIds" v-slot="{ componentField, errors }">
                 <v-select
-                  v-model="object.groupIds"
+                  v-bind="componentField"
                   :items="groups"
                   :label="$t('attributes.user.groups')"
                   item-value="id"
-                  item-text="name"
+                  item-title="name"
                   required
-                  outlined
+                  variant="outlined"
                   chips
                   multiple
                   :error-messages="errors"
                 />
-              </ValidationProvider>
+              </Field>
             </v-col>
           </v-row>
           <v-row>
@@ -59,7 +59,7 @@
           </v-row>
         </v-container>
       </v-form>
-    </ValidationObserver>
+    </Form>
   </div>
 </template>
 
@@ -89,7 +89,8 @@ export default {
       this.groups = groups.toArray();
     },
     async onSubmit() {
-      if (this.$refs.form.validate()) {
+      const { valid } = await this.$refs.form.validate();
+      if (valid) {
         this.user.assignAttributes(this.object);
         try {
           await this.user.save();

@@ -1,5 +1,3 @@
-import Vue from "vue";
-
 const INITIAL_STATE = { page: 1 };
 
 export default {
@@ -14,7 +12,7 @@ export default {
     add(state, { key, filters }) {
       // Check if needs reset
       if (filters._clear == true || filters._clear == "true") {
-        Vue.set(state, key, INITIAL_STATE);
+        state[key] = INITIAL_STATE;
 
         return;
       }
@@ -40,11 +38,11 @@ export default {
           page = 1;
         }
 
-        Vue.set(state, key, { page, ...filter });
+        state[key] = { page, ...filter };
       }
     },
     clear(state, key) {
-      Vue.set(state, key, INITIAL_STATE);
+      state[key] = INITIAL_STATE;
     }
   },
   actions: {

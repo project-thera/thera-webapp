@@ -1,41 +1,42 @@
 <template>
-  <fragment>
-    <v-card class="d-flex pa-4 ma-2" outlined tile>
+    <v-card class="d-flex pa-4 ma-2" variant="outlined" tile>
       <v-row>
         <v-col cols="12" md="8">
-          <ValidationProvider
-            v-slot="{ errors }"
+          <Field
+            name="routineExerciseDescription"
             rules="required"
-            vid="routineExerciseDescription"
+            v-model="attributes.exerciseId"
+            v-slot="{ componentField, errors }"
           >
             <v-select
-              v-model="attributes.exerciseId"
+              v-bind="componentField"
               :items="exercises"
               :label="$t('attributes.routineExercise.exerciseId')"
               item-value="id"
+              item-title="name"
               :error-messages="errors"
             />
-          </ValidationProvider>
+          </Field>
         </v-col>
 
         <v-col cols="12" md="4">
-          <ValidationProvider
-            v-slot="{ errors }"
+          <Field
+            name="repetitions"
             rules="required|min_value:1|integer"
-            vid="repetitions"
+            v-model="attributes.repetitions"
+            v-slot="{ componentField, errors }"
           >
             <v-text-field
-              v-model="attributes.repetitions"
+              v-bind="componentField"
               type="number"
               :label="$t('attributes.routineExercise.repetitions')"
               :error-messages="errors"
             />
-          </ValidationProvider>
+          </Field>
         </v-col>
       </v-row>
       <slot />
     </v-card>
-  </fragment>
 </template>
 
 <script>
