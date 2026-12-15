@@ -1,0 +1,11 @@
+ru:
+  activerecord:
+    attributes:
+      post:
+        title: "Заголовок"
+    errors:
+      models:
+        post:
+          attributes:
+            title:
+              blank: "не может быть пустым"

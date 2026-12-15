@@ -7,8 +7,8 @@ class Api::V1::RoutineResource < Api::V1::BaseResource
   attribute :discarded, delegate: :discarded?
   # attribute :group_ids, format: :ids
 
-  has_one :patient
-  has_one :supervisor
+  has_one :patient, class_name: 'User'
+  has_one :supervisor, class_name: 'User'
 
   has_many :exercises
   has_many :routine_exercises

@@ -5,46 +5,116 @@ on:
   #   branches: [ main ]
   # pull_request:
   #   branches: [ main ]
-  # https://stackoverflow.com/questions/59518658/how-to-use-github-release-version-number-in-github-action
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Image tag to publish. This run does not move latest.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
 
 env:
-  IMAGE_NAME: "ghcr.io/${{ github.repository }}"
-  VERSION: "${{ github.event.release.tag_name }}"
+  IMAGE_NAME: ghcr.io/${{ github.repository }}
 
 jobs:
-
-  # https://dev.to/cloudx/multi-arch-docker-images-the-easy-way-with-github-actions-4k54
   build:
-    runs-on: ubuntu-latest
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux/amd64
+            pair: linux-amd64
+          - runner: ubuntu-24.04-arm
+            platform: linux/arm64
+            pair: linux-arm64
     steps:
-    - name: Checkout
-      uses: actions/checkout@v3
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: Set up QEMU
-      uses: docker/setup-qemu-action@v1
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-    - name: Set up Docker Buildx
-      id: buildx
-      uses: docker/setup-buildx-action@v1
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: ${{ matrix.platform }}
+          file: docker/production/web/Dockerfile
+          provenance: false
+          sbom: false
+          outputs: type=image,name=${{ env.IMAGE_NAME }},push-by-digest=true,name-canonical=true,push=true
 
-    - name: Login to GHCR
-      uses: docker/login-action@v1
-      with:
-        registry: ghcr.io
-        username: ${{ github.repository_owner }}
-        password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Export digest
+        run: |
+          mkdir -p "${{ runner.temp }}/digests"
+          digest="${{ steps.build.outputs.digest }}"
+          touch "${{ runner.temp }}/digests/${digest#sha256:}"
 
-    - name: Build and push
-      uses: docker/build-push-action@v2
-      with:
-        context: .
-        platforms: |
-          linux/amd64
-          linux/arm/v7
-        file: docker/production/web/Dockerfile
-        tags: |
-          ${{ env.IMAGE_NAME }}:${{ env.VERSION }}
-          ${{ env.IMAGE_NAME }}:latest
-        push: true
+      - name: Upload digest
+        uses: actions/upload-artifact@v4
+        with:
+          name: digests-${{ matrix.pair }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  merge:
+    name: Publish multi-arch tags
+    runs-on: ubuntu-24.04
+    needs: build
+    steps:
+      - name: Download digests
+        uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digests-*
+          merge-multiple: true
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Create and push manifest list
+        working-directory: ${{ runner.temp }}/digests
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -eu
+          tags=()
+          if [ "$EVENT_NAME" = "release" ]; then
+            tags+=(-t "${IMAGE_NAME}:${RELEASE_TAG}" -t "${IMAGE_NAME}:latest")
+          else
+            case "$INPUT_TAG" in
+              ""|latest|*/*|*" "*|*"'"*)
+                echo "Manual tag must be a single image tag other than latest." >&2
+                exit 1
+                ;;
+            esac
+            tags+=(-t "${IMAGE_NAME}:${INPUT_TAG}")
+          fi
+          images=()
+          for digest in *; do
+            images+=("${IMAGE_NAME}@sha256:${digest}")
+          done
+          docker buildx imagetools create "${tags[@]}" "${images[@]}"

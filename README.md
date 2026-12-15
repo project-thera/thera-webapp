@@ -10,11 +10,11 @@
 ## How to setup this application
 
 ### Requirements
-* MySQL ~> v5.6.0 or MariaDB ~> v10.0
+* MariaDB 12.3
 * an email account
 
 ### Docker Compose
-The easiest way to get this app working is to setup its environment with Docker Compose. In the example provided below we use [linuxserver.io MariaDB image](https://hub.docker.com/r/linuxserver/mariadb) because it has better compatibility with our Raspberry Pi infraestructure.
+The easiest way to get this app working is to setup its environment with Docker Compose. The database image is the official MariaDB 12.3 image, for `linux/amd64` and `linux/arm64`.
 
 ```yaml
 # docker-compose.yml
@@ -23,10 +23,10 @@ version: '3'
 
 services:
   db:
-    image: linuxserver/mariadb:10.5.15
+    image: mariadb:12.3.4
     env_file: production.env
     volumes:
-      - db_data:/config
+      - db_data_12:/var/lib/mysql
     restart: unless-stopped
 
   web:
@@ -42,12 +42,14 @@ services:
       - db
 
 volumes:
-  db_data:
+  db_data_12:
   web_log:
   web_uploads:
 ```
 
-As you may observe we define three volumes: *db_data* to persist the data saved in our database instance, *web_log* to save the logs generate by the web app and *web_uploads* to persist the files uploaded to the web app.
+As you may observe we define three volumes: *db_data_12* to persist the data saved in our database instance, *web_log* to save the logs generate by the web app and *web_uploads* to persist the files uploaded to the web app.
+
+To move a running server onto the Ruby 4.0.10, Rails 8.1, and Node 26 image, follow [docs/production-upgrade.md](docs/production-upgrade.md).
 
 We also make use of a *production.env* file that we share between our *db* and *web* containers. You *MUST* set the following env variables among others.
 

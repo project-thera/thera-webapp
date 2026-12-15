@@ -1,43 +1,49 @@
-ARG RUBY_VERSION="2.7.4"
+ARG RUBY_VERSION="4.0.10"
+ARG NODE_VERSION="26"
+
+FROM node:${NODE_VERSION}-alpine AS node
 
 FROM ruby:${RUBY_VERSION}-alpine AS builder
 
-ARG NODE_VERSION="14"
-
-ENV BUNDLER_VERSION="2.2.16" \
-    NODE_ENV="production" \
+ENV NODE_ENV="production" \
+    NODE_OPTIONS="--max-old-space-size=4096" \
     RAILS_APP="/usr/local/app" \
     RAILS_ENV="production" \
     RACK_ENV="production" \
     SECRET_KEY_BASE="production"
 
-WORKDIR ${RAILS_APP}
-
-ADD . ${RAILS_APP}
-
 RUN apk update -qq && \
     apk add -q --no-cache \
       build-base \
       git \
+      gcompat \
+      libstdc++ \
       mariadb-dev \
-      nodejs~=${NODE_VERSION} \
-      python2 \
+      python3 \
       shared-mime-info \
       tzdata \
-      yarn && \
-    # https://bundler.io/man/bundle-config.1.html
-    gem install bundler -v ${BUNDLER_VERSION} && \
-    bundle config set cache_all 1 && \
-    bundle config set deployment 1 && \
+      yaml-dev \
+      zlib-dev \
+      libffi-dev
+
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+ && ln -sf ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
+ && npm install -g yarn@1.22.22
+
+WORKDIR ${RAILS_APP}
+
+ADD . ${RAILS_APP}
+
+RUN bundle config set without development:test && \
     bundle config set jobs 8 && \
     bundle config set retry 5 && \
-    bundle config set without development:test:ubuntu && \
-    bundle install --clean --deployment && \
+    bundle install && \
     rm -rf /usr/local/bundle/cache/*.gem && \
     find /usr/local/bundle/gems/ -name "*.c" -delete && \
     find /usr/local/bundle/gems/ -name "*.o" -delete && \
-    # https://classic.yarnpkg.com/en/docs/cli/install/
-    yarn install --frozen-lockfile --non-interactive --production && \
+    yarn install --frozen-lockfile --non-interactive --production=false && \
     bundle exec rake assets:precompile && \
     yarn cache clean && \
     rm -rf node_modules tmp/cache vendor/assets test
@@ -53,6 +59,8 @@ ENV RAILS_APP="/usr/local/app" \
     RAILS_ENV="production" \
     RAILS_LOG_TO_STDOUT=1 \
     RAILS_SERVE_STATIC_FILES=1
+
+RUN apk add --no-cache gcompat
 
 RUN addgroup --gid "${GID}" -S "${GRP}"
 

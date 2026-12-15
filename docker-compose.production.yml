@@ -2,13 +2,10 @@ version: '3.8'
 services:
   db:
     container_name: app.proyectothera.com.ar_db
-    # this is the only implementation compatible with armv7
-    image: linuxserver/mariadb:10.5.15
+    image: mariadb:12.3.4
     env_file: docker/production/.env
-    logging:
-      driver: none
     volumes:
-      - db_data:/config
+      - db_data_12:/var/lib/mysql
     restart: unless-stopped
     networks:
       - default
@@ -20,10 +17,8 @@ services:
       context: .
       dockerfile: docker/production/web/Dockerfile
       args:
-        # [Choice] Ruby version: 2, 2.7, 2.7.4
-        RUBY_VERSION: "2.7.4"
-        # [Choice] Node.js version: lts, 16, 14, 12, 10
-        NODE_VERSION: "14"
+        RUBY_VERSION: "4.0.10"
+        NODE_VERSION: "26"
         # On Linux, you may need to update UID and GID below if not your local UID is not 1000.
         UID: 1000
         GID: 1000
@@ -40,7 +35,7 @@ services:
       - default
 
 volumes:
-  db_data:
+  db_data_12:
   # web_gems:
   web_log:
   # web_modules:
