@@ -20,10 +20,8 @@ services:
       context: .
       dockerfile: docker/production/web/Dockerfile
       args:
-        # [Choice] Ruby version: 2, 2.7, 2.7.4
-        RUBY_VERSION: "2.7.4"
-        # [Choice] Node.js version: lts, 16, 14, 12, 10
-        NODE_VERSION: "14"
+        RUBY_VERSION: "4.0.10"
+        NODE_VERSION: "26"
         # On Linux, you may need to update UID and GID below if not your local UID is not 1000.
         UID: 1000
         GID: 1000

@@ -1,0 +1,14 @@
+language: ruby
+env:
+  matrix:
+    - "RAILS_VERSION=5.2"
+    - "RAILS_VERSION=6.0"
+rvm:
+  - 2.4
+  - 2.5
+  - 2.6
+  - 2.7
+script: bundle exec rspec spec
+
+before_install:
+  - gem install bundler

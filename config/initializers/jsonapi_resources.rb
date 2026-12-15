@@ -2,7 +2,8 @@ JSONAPI.configure do |config|
   config.json_key_format = :underscored_key
   config.route_format = :underscored_route
 
-  config.allow_include = true
+  config.default_allow_include_to_one = true
+  config.default_allow_include_to_many = true
   config.allow_sort = true
   config.allow_filter = true
 
@@ -20,10 +21,10 @@ JSONAPI.configure do |config|
 
   config.use_text_errors = true
 
-  config.exception_class_whitelist = []
+  config.exception_class_allowlist = []
 
   config.always_include_to_one_linkage_data = false
 
-  config.default_processor_klass = JSONAPI::Authorization::AuthorizingProcessor
-  config.exception_class_whitelist = [Pundit::NotAuthorizedError]
+  config.default_processor_klass_name = "JSONAPI::Authorization::AuthorizingProcessor"
+  config.exception_class_allowlist = [Pundit::NotAuthorizedError]
 end

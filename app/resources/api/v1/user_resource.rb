@@ -15,12 +15,12 @@ class Api::V1::UserResource < Api::V1::BaseResource
   ransack_filters :username_or_email_or_fullname_cont
 
   has_many :groups
-  has_many :supervised_routines
+  has_many :supervised_routines, class_name: 'Routine'
   has_many :routines
   has_many :routine_intents
   has_many :patient_videos
 
-  has_one :supervisor
+  has_one :supervisor, class_name: 'User'
   has_one :game_reward
 
   filter :patients, apply: ->(records, value, _options) {
