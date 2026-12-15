@@ -49,6 +49,8 @@ volumes:
 
 As you may observe we define three volumes: *db_data* to persist the data saved in our database instance, *web_log* to save the logs generate by the web app and *web_uploads* to persist the files uploaded to the web app.
 
+To move a running server onto the Ruby 4.0.10, Rails 8.1, and Node 26 image, follow [docs/production-upgrade.md](docs/production-upgrade.md).
+
 We also make use of a *production.env* file that we share between our *db* and *web* containers. You *MUST* set the following env variables among others.
 
 ```
