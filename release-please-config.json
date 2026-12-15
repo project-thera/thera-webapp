@@ -1,0 +1,18 @@
+{
+  "bootstrap-sha": "1a6cf1f3249d2a382374baad3c4ad6981588f1d7",
+  "release-type": "simple",
+  "include-v-in-tag": true,
+  "include-component-in-tag": false,
+  "packages": {
+    ".": {
+      "package-name": "thera-webapp",
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "app/javascript/components/admin/base/SideNav.vue"
+        }
+      ]
+    }
+  }
+}

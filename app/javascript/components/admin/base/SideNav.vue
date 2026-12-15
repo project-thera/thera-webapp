@@ -65,7 +65,7 @@
       <v-divider />
       <template #append>
         <div class="px-5 py-1">
-          <v-btn rounded text class="text-lowercase">v0.5.0</v-btn>
+          <v-btn rounded text class="text-lowercase">v0.5.0</v-btn> <!-- x-release-please-version -->
           <v-btn icon class="float-right">
             <v-icon>{{ $vuetify.icons.values.helpCircleOutline }}</v-icon>
           </v-btn>

@@ -4,7 +4,7 @@ Replace the web container with the image from this upgrade, and move MariaDB fro
 
 The new web image is Ruby 4.0.10, Rails 8.1, and Node 26. It is published for `linux/amd64` and `linux/arm64`. A 32-bit host cannot run it. That includes a Pi 1, a Pi Zero, a Pi Zero W, and an original Pi 2 (BCM2836).
 
-GitHub publishes `ghcr.io/project-thera/thera-webapp` when a release is published. The tag is the release tag, and that run also moves `latest`. A manual run of Docker Image CI publishes only the tag you type. Until one of those runs finishes, `docker compose pull` still downloads the previous image.
+A push to `main` publishes `ghcr.io/project-thera/thera-webapp` tagged with that commit's SHA and leaves `latest` in place. Release Please opens a pull request when a `feat`, `fix`, or breaking commit lands on `main`. The current version is `0.5.0`, and commits already on `main` are not part of that pull request. Merging it publishes the next semantic version, tags the image with that version, and moves `latest`. A manual run of Docker Image CI publishes only the tag you type. `docker compose pull` follows `latest`, so it keeps the previous release until that pull request is merged.
 
 The database image is `mariadb:12.3.4`. Its data directory is `/var/lib/mysql`. The LinuxServer 10.5 image stored data under `/config`, so the old `db_data` volume cannot be attached to the new container. MariaDB 12.3 is supported until 12 June 2029.
 
