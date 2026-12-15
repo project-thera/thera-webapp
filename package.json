@@ -15,7 +15,7 @@
     "@rails/actioncable": "^8.0.0",
     "@rails/ujs": "^7.1.3",
     "active-resource": "https://github.com/nicklandgrebe/active-resource.js.git#master",
-    "axios": "^0.21.1",
+    "axios": "^1.22.0",
     "babel-loader": "^9.2.1",
     "bytes": "^3.1.0",
     "core-js": "^3.9.1",
@@ -39,6 +39,9 @@
     "vuex": "^3.6.2",
     "webpack": "^5.97.1",
     "webpack-cli": "^6.0.1"
+  },
+  "resolutions": {
+    "axios": "1.22.0"
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.13.14",
