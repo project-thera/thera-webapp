@@ -55,7 +55,7 @@
             <td class="d-none d-md-table-cell">
               {{ exercise.description }}
             </td>
-            <td class="d-none d-md-table-cell">
+            <td class="d-none d-md-table-cell text-no-wrap">
               {{ $minifyUpdatedAt(exercise.updatedAt) }}
             </td>
             <td class="object-actions text-right">

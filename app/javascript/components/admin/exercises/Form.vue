@@ -1,9 +1,10 @@
 <template>
   <Form ref="form" v-slot="{ handleSubmit }">
     <v-form @submit.prevent="handleSubmit(onSubmit)">
+      <v-card variant="outlined" rounded="lg" class="pa-4 pa-md-6">
       <v-container fluid>
         <v-row>
-          <v-col cols="12" md="6">
+            <v-col cols="12">
             <Field
               name="exerciseType"
               rules="required"
@@ -13,6 +14,7 @@
               <v-btn-toggle
                 v-bind="componentField"
                 class="exercise-types"
+                color="primary"
                 :error-messages="errors"
                 @update:model-value="resetExerciseSteps"
               >
@@ -81,7 +83,6 @@
               <v-btn
                 color="primary"
                 size="small"
-                tile
                 elevation="0"
                 @click="addExerciseStep"
               >
@@ -128,6 +129,7 @@
           </v-col>
         </v-row>
       </v-container>
+      </v-card>
     </v-form>
   </Form>
 </template>
@@ -243,7 +245,41 @@ export default {
 
 <style scoped>
 .exercise-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   height: auto;
-  flex-wrap: wrap;
+  width: 100%;
+}
+
+.exercise-types :deep(.v-btn) {
+  height: auto !important;
+  min-width: 0;
+}
+
+.exercise-types :deep(.v-btn__content) {
+  white-space: normal;
+  line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+  .exercise-types :deep(.v-btn) {
+    padding: 8px 2px;
+    font-size: 10px;
+  }
+
+  .exercise-types :deep(.v-btn__content) {
+    flex-direction: column;
+    max-width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .exercise-types :deep(.v-btn__content span) {
+    max-width: 100%;
+  }
+
+  .exercise-types :deep(.v-icon) {
+    margin-inline: 0 !important;
+  }
 }
 </style>

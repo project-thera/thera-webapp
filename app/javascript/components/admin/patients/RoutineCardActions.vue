@@ -1,7 +1,8 @@
 <template>
-  <v-card-actions>
+  <MoreActions>
     <ResourceActionButton
       v-if="$can('discard', routine)"
+      as-list
       :resource="routine"
       :title="$t('views.actions.archive')"
       :message="
@@ -10,12 +11,11 @@
         })
       "
       action="discard"
-    >
-      <v-icon icon="$archiveArrowDown"></v-icon>
-    </ResourceActionButton>
+    />
 
     <ResourceActionButton
       v-if="$can('undiscard', routine)"
+      as-list
       :resource="routine"
       :title="$t('views.actions.unarchive')"
       :message="
@@ -24,12 +24,11 @@
         })
       "
       action="undiscard"
-    >
-      <v-icon icon="$archiveArrowUp"></v-icon>
-    </ResourceActionButton>
+    />
 
     <ResourceActionButton
       v-if="$can('destroy', routine)"
+      as-list
       :resource="routine"
       :title="$t('views.actions.destroy')"
       :message="
@@ -38,10 +37,8 @@
         })
       "
       action="destroy"
-    >
-      <v-icon icon="$deleteForever"></v-icon>
-    </ResourceActionButton>
-  </v-card-actions>
+    />
+  </MoreActions>
 </template>
 
 <script>

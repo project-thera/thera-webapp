@@ -2,6 +2,7 @@
   <div>
     <Form ref="form" v-slot="{ handleSubmit }">
       <v-form @submit.prevent="handleSubmit(onSubmit)">
+        <v-card variant="outlined" rounded="lg" class="pa-6">
         <v-container fluid>
           <v-row>
             <v-col cols="12" md="6">
@@ -33,9 +34,8 @@
               </h3>
 
               <v-btn
-                color="success"
-                small
-                tile
+                color="primary"
+                size="small"
                 elevation="0"
                 @click="addRoutineExercise"
               >
@@ -89,6 +89,7 @@
             </v-col>
           </v-row>
         </v-container>
+        </v-card>
       </v-form>
     </Form>
   </div>

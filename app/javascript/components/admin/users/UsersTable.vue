@@ -63,7 +63,7 @@
               {{ parseDate(user.lastSignInAt) }}
             </td>
             <td class="d-none d-md-table-cell">{{ user.lastSignInIp }}</td>
-            <td class="d-none d-md-table-cell">
+            <td class="d-none d-md-table-cell text-no-wrap">
               {{ $minifyUpdatedAt(user.updatedAt) }}
             </td>
             <td class="object-actions text-right">

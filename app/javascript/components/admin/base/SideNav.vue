@@ -46,7 +46,7 @@
       <v-divider />
       <template #append>
         <div class="px-5 py-1">
-          <v-btn rounded variant="text" class="text-lowercase">v0.5.0</v-btn> <!-- x-release-please-version -->
+          <span class="version-label">v0.5.0</span> <!-- x-release-please-version -->
         </div>
       </template>
     </v-navigation-drawer>
@@ -149,7 +149,14 @@ export default {
 }
 
 :deep(.v-list-item--active) {
+  background: rgba(0, 177, 199, 0.12);
+  border-radius: 999px;
   color: rgb(var(--v-theme-primary));
+}
+
+.version-label {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 0.75rem;
 }
 
 :deep(.v-list-item--active .v-list-item-title),

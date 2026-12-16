@@ -1,9 +1,9 @@
 @import "@/assets/stylesheets/_variables.scss";
 
 :deep(.v-table thead th) {
-  background: $primary-color;
-  color: white !important;
-  font-size: 14px;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.6) !important;
+  font-size: 12px !important;
   font-weight: 600;
 }
 

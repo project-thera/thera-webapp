@@ -1,37 +1,38 @@
 <template>
-  <v-hover v-slot="{ isHovering }">
-    <v-card
-      :elevation="isHovering ? 8 : 2"
-      :class="{ 'on-hover': isHovering }"
-      class="mx-2"
-      height="100%"
+  <v-card variant="outlined" rounded="lg">
+    <div class="d-flex align-start">
+      <div class="flex-grow-1 overflow-hidden">
+        <v-card-title class="text-truncate">{{ routine.toString() }}</v-card-title>
+        <v-card-subtitle>
+          Creada {{ $minifyUpdatedAt(routine.createdAt) }}
+        </v-card-subtitle>
+        <div class="px-4 pb-2 text-body-2">
+          {{ exerciseLabel }}
+        </div>
+      </div>
+      <RoutineCardActions :routine="routine" />
+    </div>
+    <v-btn
+      variant="text"
+      size="small"
+      class="ml-2 mb-2"
+      @click="showExercises = !showExercises"
     >
-      <v-container fluid h-100 class="d-flex flex-column align-start">
-        <div class="mb-auto">
-          <v-card-title>{{ routine.toString() }}</v-card-title>
-          <v-card-subtitle
-            >Creada {{ $minifyUpdatedAt(routine.createdAt) }}</v-card-subtitle
-          >
-          <v-list class="mb-auto">
-            <v-list-item
-              v-for="routineExercise in routine.routineExercises().toArray()"
-              :key="routineExercise.id"
-              :style="{ minHeight: '28px' }"
-            >
-              <v-list-item-title
-                >{{ routineExercise.exercise().name }} ({{
-                  routineExercise.repetitions
-                }})</v-list-item-title
-              >
-            </v-list-item>
-          </v-list>
-        </div>
-        <div>
-          <RoutineCardActions :routine="routine" />
-        </div>
-      </v-container>
-    </v-card>
-  </v-hover>
+      Ver ejercicios
+    </v-btn>
+    <v-list v-if="showExercises" density="compact">
+      <v-list-item
+        v-for="routineExercise in exercises"
+        :key="routineExercise.id"
+      >
+        <v-list-item-title>
+          {{ routineExercise.exercise().name }} ({{
+            routineExercise.repetitions
+          }})
+        </v-list-item-title>
+      </v-list-item>
+    </v-list>
+  </v-card>
 </template>
 
 <script>
@@ -46,6 +47,20 @@ export default {
     routine: {
       type: Routine,
       required: true
+    }
+  },
+  data() {
+    return {
+      showExercises: false
+    };
+  },
+  computed: {
+    exercises() {
+      return this.routine.routineExercises().toArray();
+    },
+    exerciseLabel() {
+      const count = this.exercises.length;
+      return count === 1 ? "1 ejercicio" : `${count} ejercicios`;
     }
   }
 };

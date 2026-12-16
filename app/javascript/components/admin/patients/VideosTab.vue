@@ -31,7 +31,7 @@
       </v-row>
 
       <v-row v-else-if="patientVideos.length == 0">
-        <v-col>
+        <v-col class="text-center py-12">
           <p>{{ $t("views.commons.emptyList") }}</p>
         </v-col>
       </v-row>

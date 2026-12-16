@@ -64,7 +64,7 @@
                 <v-chip>Sin supervisor</v-chip>
               </template>
             </td>
-            <td class="d-none d-md-table-cell">
+            <td class="d-none d-md-table-cell text-no-wrap">
               {{ $minifyUpdatedAt(patient.updatedAt) }}
             </td>
             <td class="object-actions text-right">

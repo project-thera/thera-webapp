@@ -2,7 +2,7 @@
   <div class="search-input">
     <v-text-field
       v-model="search"
-      variant="solo"
+      variant="outlined"
       density="compact"
       hide-details
       single-line

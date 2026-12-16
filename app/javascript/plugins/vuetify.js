@@ -23,6 +23,15 @@ export default createVuetify({
     },
     sets: { mdi }
   },
+  defaults: {
+    VBtn: {
+      rounded: true,
+      class: "text-none"
+    },
+    VTextField: { variant: "outlined" },
+    VTextarea: { variant: "outlined" },
+    VSelect: { variant: "outlined" }
+  },
   theme: {
     themes: {
       light: {

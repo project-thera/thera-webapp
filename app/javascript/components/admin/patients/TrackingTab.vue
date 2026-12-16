@@ -1,8 +1,7 @@
 <template>
   <v-row class="h-100">
     <v-col>
-      <v-sheet height="64">
-        <v-toolbar flat>
+      <div class="calendar-toolbar">
           <v-btn variant="text" size="small" class="mr-4" @click="setToday">
             Hoy
           </v-btn>
@@ -24,9 +23,9 @@
           >
             <v-icon icon="$chevronRight"></v-icon>
           </v-btn>
-          <v-toolbar-title class="text-capitalize">
+          <span class="calendar-title text-capitalize">
             {{ calendarTitle }}
-          </v-toolbar-title>
+          </span>
           <v-spacer></v-spacer>
           <v-menu location="bottom end">
             <template #activator="{ props }">
@@ -47,8 +46,7 @@
               </v-list-item>
             </v-list>
           </v-menu>
-        </v-toolbar>
-      </v-sheet>
+      </div>
       <v-sheet height="500">
         <v-calendar
           ref="calendar"
@@ -236,3 +234,25 @@ export default {
   }
 };
 </script>
+
+<style scoped>
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.calendar-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+:deep(.v-calendar-weekly__day-label .v-icon-btn--active) {
+  background: #00b1c7 !important;
+  border-color: #00b1c7 !important;
+  color: #fff !important;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+}
+</style>

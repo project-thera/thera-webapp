@@ -31,15 +31,14 @@
         </div>
         <template v-if="editing">
           <v-btn
-            tile
             class="mr-4"
-            color="success"
+            color="primary"
             :loading="loading"
             @click="save"
           >
             {{ $t("views.actions.save") }}
           </v-btn>
-          <v-btn tile text title="Cancelar" @click="cancel">
+          <v-btn variant="text" title="Cancelar" @click="cancel">
             {{ $t("views.actions.cancel") }}
           </v-btn>
         </template>

@@ -28,7 +28,7 @@
       </v-row>
 
       <v-row v-else-if="routines.length == 0">
-        <v-col>
+        <v-col class="empty-list text-center py-12">
           <p class="mb-4">{{ $t("views.commons.emptyList") }}</p>
           <v-btn
             v-if="$can('addRoutine', patient)"

@@ -1,6 +1,6 @@
 <template>
   <div class="pt-8">
-    <v-tabs v-model="tab" show-arrows>
+    <v-tabs v-model="tab" show-arrows color="primary" class="patient-tabs">
       <v-tab
         v-for="item in Object.keys(tabToComponent)"
         :key="item"
@@ -70,3 +70,9 @@ export default {
   }
 };
 </script>
+
+<style scoped>
+.patient-tabs :deep(.v-tab__slider) {
+  height: 2px;
+}
+</style>

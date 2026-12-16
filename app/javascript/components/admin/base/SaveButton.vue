@@ -1,5 +1,5 @@
 <template>
-  <v-btn tile class="mr-4" color="success" :loading="loading" type="submit">
+  <v-btn class="mr-4" color="primary" :loading="loading" type="submit">
     {{ $t("views.actions.save") }}
   </v-btn>
 </template>

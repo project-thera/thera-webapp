@@ -53,7 +53,7 @@
               <v-icon v-if="group.discarded" icon="$delete"></v-icon>
               {{ group.name }}
             </td>
-            <td class="d-none d-md-table-cell">
+            <td class="d-none d-md-table-cell text-no-wrap">
               {{ $minifyUpdatedAt(group.updatedAt) }}
             </td>
             <td class="object-actions text-right">

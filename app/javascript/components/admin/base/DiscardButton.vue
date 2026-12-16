@@ -1,5 +1,5 @@
 <template>
-  <v-btn tile variant="text" title="Cancelar" :to="to">
+  <v-btn variant="text" title="Cancelar" :to="to">
     {{ $t("views.actions.cancel") }}
   </v-btn>
 </template>

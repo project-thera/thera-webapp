@@ -1,8 +1,8 @@
 <template>
   <v-app>
     <Navbar />
-    <v-main>
-      <v-container fluid class="pa-4 pa-md-12">
+    <v-main class="admin-main">
+      <v-container fluid class="admin-page pa-6">
         <router-view />
       </v-container>
     </v-main>
@@ -38,6 +38,15 @@ export default {
 
 .v-application {
   font-family: $primary-font-family;
+}
+
+.admin-main {
+  background: #f6f7f9;
+}
+
+.admin-page {
+  max-width: 1100px;
+  margin-inline: auto;
 }
 
 // h1,

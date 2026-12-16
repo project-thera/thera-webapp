@@ -6,7 +6,7 @@
           v-bind="props"
           icon
           size="x-large"
-          class="text-white"
+          class="text-medium-emphasis"
           :ripple="false"
           :aria-label="accountName"
           :title="accountName"

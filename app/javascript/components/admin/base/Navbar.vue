@@ -2,7 +2,7 @@
   <div>
     <v-app-bar>
       <v-app-bar-nav-icon
-        class="text-white d-lg-none"
+        class="d-lg-none"
         size="x-large"
         :ripple="false"
         icon="$menu"
@@ -10,9 +10,7 @@
         @click="drawer = !drawer"
       />
 
-      <router-link v-if="!lgAndUp" to="/admin/usuarios">
-        <!-- <v-img class="mx-2 brand-logo" contain :src="Logo" /> -->
-      </router-link>
+      <span v-if="lgAndUp" class="brand-name">Thera</span>
 
       <div id="page-title" class="page-title"></div>
 
@@ -51,7 +49,9 @@ export default {
 // @import '../../assets/styles/main.scss';
 
 .v-app-bar {
-  background-color: $primary-color !important;
+  background-color: #fff !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.87);
   left: 0px !important;
   z-index: 7;
 }
@@ -77,11 +77,18 @@ $header-height: 64px;
   margin-left: 16px;
 }
 
+.brand-name {
+  color: rgb(var(--v-theme-primary));
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
 .page-title {
-  color: white;
+  color: rgba(0, 0, 0, 0.87);
   font-size: 1.05rem;
   font-weight: 600;
-  margin-left: 8px;
+  margin-left: 16px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

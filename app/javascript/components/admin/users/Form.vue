@@ -2,6 +2,7 @@
   <div>
     <Form ref="form" v-slot="{ handleSubmit }">
       <v-form @submit.prevent="handleSubmit(onSubmit)">
+        <v-card variant="outlined" rounded="lg" class="pa-6">
         <v-container fluid>
           <v-row no-gutters>
             <v-col cols="12">
@@ -58,6 +59,7 @@
             </v-col>
           </v-row>
         </v-container>
+        </v-card>
       </v-form>
     </Form>
   </div>
