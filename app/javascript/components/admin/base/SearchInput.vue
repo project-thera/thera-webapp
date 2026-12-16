@@ -1,126 +1,79 @@
 <template>
-  <div class="search-input">
-    <v-text-field
+  <form class="search-input" role="search" @submit.prevent="submit">
+    <button type="submit" aria-label="Buscar"><v-icon icon="$magnify" size="21" /></button>
+    <input
       v-model="search"
-      variant="outlined"
-      density="compact"
-      hide-details
-      single-line
-      bg-color="white"
+      type="search"
+      :aria-label="placeholder"
       :placeholder="placeholder"
-      :title="searchHint"
-      :aria-label="searchHint"
-      @click:clear="onClear"
-      @keyup.enter="onSearch"
-    >
-      <template #prepend-inner>
-        <v-btn
-          icon
-          size="small"
-          variant="text"
-          :aria-label="searchHint"
-          :title="searchHint"
-          @click.stop="onSearch"
-        >
-          <v-icon icon="$magnify" />
-        </v-btn>
-      </template>
-      <template #append>
-        <v-btn v-if="showClear" icon size="small" @click="onClear">
-          <v-icon size="large" icon="$close"></v-icon>
-        </v-btn>
-        <slot name="append" />
-        <template v-if="$slots.default">
-          <FilterMenu v-if="smAndUp" :show-badge="showBadge">
-            <slot />
-          </FilterMenu>
-          <FilterModal v-if="!smAndUp" :show-badge="showBadge">
-            <slot />
-          </FilterModal>
-        </template>
-      </template>
-    </v-text-field>
-  </div>
+      @input="schedule"
+    />
+    <button v-if="search" type="button" aria-label="Limpiar búsqueda" @click="clear">
+      <v-icon icon="$close" size="19" />
+    </button>
+  </form>
 </template>
 
 <script>
+import debounce from "lodash/debounce";
+
 export default {
   props: {
-    route: {
-      type: String,
-      required: true
-    },
-    searchParam: {
-      type: String,
-      default: "search"
-    },
-    placeholder: {
-      type: String,
-      default: "Buscar"
-    },
-    filters: {
-      type: Object,
-      required: true
-    }
+    route: { type: String, required: true },
+    searchParam: { type: String, required: true },
+    placeholder: { type: String, required: true },
+    filters: { type: Object, required: true },
+    live: Boolean
   },
-  data({ filters, searchParam }) {
-    return {
-      search: filters[searchParam]
-    };
-  },
-  computed: {
-    showBadge() {
-      return (
-        Object.entries(this.filters).filter(
-          ([key, value]) =>
-            key != "page" &&
-            key != this.searchParam &&
-            value != null &&
-            value != ""
-        ).length > 0
-      );
-    },
-    showClear() {
-      return (
-        this.filters[this.searchParam] && this.filters[this.searchParam] != null
-      );
-    },
-    smAndUp() {
-      return this.$vuetify.display.smAndUp;
-    },
-    searchHint() {
-      return "Presione Enter para buscar";
-    }
+  data() {
+    return { search: this.filters[this.searchParam] || "" };
   },
   watch: {
-    route: function() {
-      this.search = this.filters[this.searchParam];
+    filters() {
+      this.delayedSearch.cancel();
+      this.search = this.filters[this.searchParam] || "";
     }
   },
+  created() {
+    this.delayedSearch = debounce(this.submit, 300);
+  },
+  beforeUnmount() {
+    this.delayedSearch.cancel();
+  },
   methods: {
-    onSearch() {
-      this.$router.push({
-        name: this.route,
-        query: { [this.searchParam]: this.search }
-      });
+    schedule() {
+      if (this.live) this.delayedSearch();
     },
-    onClear() {
-      this.$router.push({
-        name: this.route,
-        query: { _clear: true }
-      });
+    clear() {
+      this.search = "";
+      this.submit();
+    },
+    submit() {
+      this.delayedSearch.cancel();
+      const query = { ...this.filters, page: 1, [this.searchParam]: this.search.trim() || undefined };
+      this.$router[this.live ? "replace" : "push"]({ name: this.route, query });
     }
   }
 };
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .search-input {
-  width: 100%;
-  max-width: 650px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 390px;
+  height: 44px;
+  background: white;
+  border: 1px solid var(--field);
+  border-radius: 9px;
 }
-
-.col {
-  padding-top: 2px !important;
+.search-input:focus-within { box-shadow: 0 0 0 2px var(--ocean) }
+.search-input input { min-width: 0; flex: 1; height: 100%; padding-right: 8px; outline: none }
+input::placeholder { color: #627380; opacity: 1 }
+input::-webkit-search-cancel-button { display: none }
+button { width: 44px; height: 44px; flex: none; color: var(--muted) }
+@media (max-width: 760px) {
+  .search-input { max-width: none; font-size: 16px }
 }
 </style>

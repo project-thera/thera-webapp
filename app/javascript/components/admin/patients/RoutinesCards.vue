@@ -1,56 +1,38 @@
 <template>
-  <div>
-    <v-container v-if="loading">
-      <v-row>
-        <v-col v-for="i in 4" :key="i" cols="12" md="3">
-          <v-skeleton-loader type="card" />
-        </v-col>
-      </v-row>
-    </v-container>
-    <v-container v-else>
-      <v-row>
-        <v-col
-          v-for="routine in routines"
-          :key="routine.id"
-          cols="12"
-          lg="3"
-          sm="12"
-        >
-          <RoutineCard :routine="routine" />
-        </v-col>
-      </v-row>
-
-      <v-row v-if="error">
-        <v-col>
-          <p class="mb-4">No se pudieron cargar las rutinas.</p>
-          <v-btn color="primary" @click="loadRoutines(page)">Reintentar</v-btn>
-        </v-col>
-      </v-row>
-
-      <v-row v-else-if="routines.length == 0">
-        <v-col class="empty-list text-center py-12">
-          <p class="mb-4">{{ $t("views.commons.emptyList") }}</p>
-          <v-btn
-            v-if="$can('addRoutine', patient)"
-            color="primary"
-            :to="{
-              name: 'admin-patients-add-routine',
-              params: { id: patient.id }
-            }"
-          >
-            {{ $t("views.actions.addRoutine") }}
-          </v-btn>
-        </v-col>
-      </v-row>
-
-      <div v-if="!error">
-        <v-pagination
-          v-model="page"
-          :length="pageCount"
-          @update:model-value="paginate"
-        />
+  <div :aria-busy="loading">
+    <div class="panel">
+      <v-skeleton-loader v-if="loading" :type="`list-item-avatar-two-line@${perPage}`" />
+      <div v-else-if="error" class="text-center py-12" role="alert">
+        <p class="mb-4">No se pudieron cargar las rutinas.</p>
+        <v-btn color="primary" @click="reload">Reintentar</v-btn>
       </div>
-    </v-container>
+      <div v-else-if="!routines.length" class="text-center py-12">
+        <h3>No hay rutinas {{ archived ? "archivadas" : "activas" }}</h3>
+        <v-btn
+          v-if="$can('addRoutine', patient)"
+          class="mt-4"
+          color="primary"
+          :to="{ name: 'admin-patients-add-routine', params: { id: patient.id } }"
+        >
+          {{ $t("views.actions.addRoutine") }}
+        </v-btn>
+      </div>
+      <template v-else>
+        <RoutineCard
+          v-for="(routine, index) in routines"
+          :key="routine.id"
+          :routine="routine"
+          :initially-expanded="index === 0"
+        />
+      </template>
+    </div>
+    <v-pagination
+      v-if="!loading && !error && pageCount > 1"
+      class="mt-4"
+      :model-value="page"
+      :length="pageCount"
+      @update:model-value="paginate"
+    />
   </div>
 </template>
 
@@ -63,6 +45,7 @@ export default {
     RoutineCard
   },
   props: {
+    archived: Boolean,
     patient: {
       type: User,
       required: true
@@ -98,19 +81,24 @@ export default {
     };
   },
   mounted() {
-    this.$bus.$on("update:resource", () => this.loadRoutines(this.page));
+    this.$bus.$on("update:resource", this.reload);
+    this.reload();
   },
   beforeUnmount() {
-    this.$bus.$off("update:resource");
-  },
-  async created() {
-    this.loadRoutines(this.page);
+    this.$bus.$off("update:resource", this.reload);
   },
   methods: {
+    async reload() {
+      await this.loadRoutines(this.page);
+      // Archiving or deleting the last row can remove the current page.
+      if (!this.error && this.page > this.pageCount) {
+        this.page = Math.max(1, this.pageCount);
+        if (this.pageCount) this.loadRoutines(this.page);
+      }
+    },
     paginate(pageNumber) {
       this.page = pageNumber;
-
-      this.loadRoutines(pageNumber);
+      this.reload();
     }
   }
 };

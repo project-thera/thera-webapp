@@ -1,10 +1,15 @@
-@import "@/assets/stylesheets/_variables.scss";
+:deep(.v-table) {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
 
 :deep(.v-table thead th) {
-  background: #fff;
-  color: rgba(0, 0, 0, 0.6) !important;
-  font-size: 12px !important;
-  font-weight: 600;
+  background: #f7f9fb;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 :deep(.v-table tbody tr:hover) {
@@ -12,11 +17,6 @@
   cursor: pointer;
 }
 
-.actions {
-  border-bottom: thin solid rgba(0, 0, 0, 0.12);
-}
-
-// FIXME
 td.object-actions {
   white-space: nowrap;
 }

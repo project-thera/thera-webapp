@@ -15,7 +15,9 @@ module.exports = {
     filename: "[name].js",
     path: path.resolve(__dirname, "app/assets/builds"),
     publicPath: "/assets/",
-    assetModuleFilename: "media/[name]-[hash][ext]"
+    // Propshaft must preserve the URLs that webpack embeds in the admin bundle.
+    assetModuleFilename: "media/[name]-[contenthash].digested[ext]",
+    chunkFilename: "[id]-[contenthash].digested.js"
   },
   module: {
     rules: [

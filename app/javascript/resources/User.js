@@ -47,12 +47,15 @@ class User extends BaseResource {
   }
 
   static async listPatients(params) {
-    const { page, ...filters } = params;
+    const { page, order, ...filters } = params;
+    const sort = order === "name" || order === "reverse"
+      ? { fullname: order === "name" ? "asc" : "desc", id: "asc" }
+      : { updatedAt: "desc", id: "desc" };
 
     const res = await this.where(filters)
       .includes("supervisor")
       .where({ patients: true })
-      .order({ updatedAt: "desc" })
+      .order(sort)
       .perPage(PAGE_SIZE)
       .page(page)
       .all();

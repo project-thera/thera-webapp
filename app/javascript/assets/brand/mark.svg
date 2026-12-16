@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 104">
+  <g id="android">
+    <g id="shell">
+      <path d="M10 66 7 35m83 31 3-31" fill="none" stroke="#3f5664" stroke-width="4" stroke-linecap="round"/>
+      <path d="M8 34 17 19l10 11 3-17 10 15 6-24 5 22 8-17 3 18 9-13 4 15 7-9 11 14" fill="none" stroke="#ffbd11" stroke-linejoin="round" stroke-width="4"/>
+      <g fill="#ffbd11"><circle cx="7" cy="34" r="5.5"/><circle cx="93" cy="34" r="5.5"/></g>
+      <path fill="#426678" d="M16 56a14 14 0 0 0 0 28zm68 0a14 14 0 0 1 0 28z"/>
+      <path fill="#577e96" d="M14 40Q50 24 86 40v44q-37 36-72 0z"/>
+      <path fill="#71abc1" d="M50 33q19 0 36 7v44Q68 102 48 102z"/>
+      <path fill="#fff" opacity=".18" d="M14 40Q50 24 86 40v5q-36-16-72 0z"/>
+    </g>
+    <g id="eyes" fill="#fff">
+      <circle cx="29" cy="70" r="5.8"/>
+      <circle cx="71" cy="68" r="6.6"/>
+    </g>
+    <path d="M15 75q27 21 70-2-37 33-70 2" fill="#374e5a"/>
+  </g>
+</svg>

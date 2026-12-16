@@ -3,12 +3,13 @@
     :load-routines="loadRoutines"
     v-bind="$data"
     :patient="patient"
-    :loading="loading"
+    archived
   />
 </template>
 
 <script>
 import User from "@/resources/User";
+import Routine from "@/resources/Routine";
 import RoutinesCards from "./RoutinesCards";
 
 export default {
@@ -36,14 +37,11 @@ export default {
       this.error = false;
 
       try {
-        const routineCollection = await this.patient
-          .routines()
-          .includes({ routineExercises: ["exercise"] })
-          .where({ discarded: true })
-          .order({ updatedAt: "desc" })
-          .page(pageNumber)
-          .perPage(this.perPage)
-          .all();
+        const routineCollection = await Routine.forPatient(this.patient.id, {
+          discarded: true,
+          page: pageNumber,
+          perPage: this.perPage
+        });
 
         this.routines = routineCollection.toArray();
         this.pageCount = Math.ceil(

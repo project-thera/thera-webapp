@@ -1,8 +1,5 @@
 <template>
-  <div v-if="exercise">
-    <Teleport to="#page-title">Editar ejercicio {{ exercise }}</Teleport>
-    <Form :exercise="exercise" />
-  </div>
+  <Form v-if="exercise" :title="`Editar ejercicio ${exercise}`" :exercise="exercise" />
 </template>
 
 <script>

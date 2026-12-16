@@ -1,6 +1,6 @@
 <template>
   <div v-if="user">
-    <Teleport to="#page-title">Editar usuario {{ user.username }}</Teleport>
+    <h1 class="page-head">Editar usuario {{ user.username }}</h1>
     <Form :user="user" />
   </div>
 </template>

@@ -1,10 +1,5 @@
 <template>
-  <div>
-    <article>
-      <Teleport to="#page-title">{{ $t("views.exercises.new.title") }}</Teleport>
-      <Form />
-    </article>
-  </div>
+  <Form :title="$t('views.exercises.new.title')" />
 </template>
 
 <script>
