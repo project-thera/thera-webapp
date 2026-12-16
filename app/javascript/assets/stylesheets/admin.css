@@ -67,8 +67,40 @@
 .thera-admin .v-field textarea:focus-visible { outline: none }
 .thera-admin .v-field--focused .v-field__outline { color: var(--ocean) }
 
+.rail-chevron.v-icon { margin-left: auto; flex: none }
+[aria-expanded="true"] .rail-chevron { transform: rotate(180deg) }
+.v-menu.rail-menu > .v-overlay__content { border-radius: 16px }
+.v-menu.rail-menu > .v-overlay__content > .v-list {
+  padding: 8px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgb(20 45 57 / 10%);
+}
+.rail-menu [role="menuitem"] {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+.rail-menu [role="menuitem"]:is(:hover, :focus-visible) { background: #f0fbfb }
+.rail-menu [role="menuitem"]:focus-visible { outline: 3px solid var(--ocean); outline-offset: 2px }
+.rail-menu [aria-current="page"] { color: #075579; background: #c5e9fc; font-weight: 900 }
+@media (prefers-reduced-motion: no-preference) {
+  .rail-menu { --menu-shift: -4px }
+  .account-menu { --menu-shift: 4px }
+  .rail-menu-enter-active { transition: opacity 140ms ease-out, transform 140ms ease-out }
+  .rail-menu-enter-from { opacity: 0; transform: translateY(var(--menu-shift)) }
+}
+
 @media (max-width: 1000px) {
   :root { --rail: 90px }
+  .rail-chevron.v-icon { display: none }
 }
 @media (max-width: 760px) {
   :root { --rail: 0px; scroll-padding-bottom: 90px }
@@ -76,7 +108,9 @@
   .admin-page h1 { font-size: 27px }
   .admin-page h2 { font-size: 19px }
   .page-head { margin-bottom: 18px }
-  .panel { border-radius: 13px }
+  .panel, .v-menu.rail-menu > .v-overlay__content { border-radius: 13px }
+  .rail-menu { --menu-shift: 4px }
+  .account-menu { --menu-shift: -4px }
   .thera-admin .v-btn--size-default:not(.v-tab, .v-btn--icon) { font-size: 14px; padding-inline: 12px }
   .v-snackbar .v-snackbar__wrapper { margin-bottom: calc(84px + env(safe-area-inset-bottom)) }
 }

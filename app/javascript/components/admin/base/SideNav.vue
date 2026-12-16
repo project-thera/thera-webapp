@@ -10,23 +10,35 @@
       <v-icon :icon="link.icon" size="21" />
       {{ $t(link.title) }}
     </router-link>
-    <v-menu v-if="adminLinks.length" location="bottom start">
+    <v-menu
+      v-if="adminLinks.length"
+      class="rail-menu"
+      :location="$vuetify.display.width <= 760 ? 'top end' : 'bottom start'"
+      width="236"
+      offset="8"
+      transition="rail-menu"
+    >
       <template #activator="{ props }">
         <button v-bind="props" :class="{ current: isAdminSection }">
           <v-icon :icon="mdiCogOutline" size="21" />
           <span class="long">{{ $t("views.menu.administration") }}</span>
           <span class="short">Admin</span>
+          <v-icon class="rail-chevron" icon="$chevronDown" size="16" />
         </button>
       </template>
-      <v-list>
-        <v-list-item
+      <v-list role="menu" :aria-label="$t('views.menu.administration')">
+        <router-link
           v-for="link in adminLinks"
           :key="link.route"
           :to="{ name: link.route }"
-          :prepend-icon="link.icon"
-          :title="$t(link.title)"
-        />
-        <v-list-subheader>v0.5.0</v-list-subheader> <!-- x-release-please-version -->
+          role="menuitem"
+          :aria-current="currentSection === link.route ? 'page' : undefined"
+        >
+          <v-icon :icon="link.icon" size="20" />
+          {{ $t(link.title) }}
+          <v-icon v-if="currentSection === link.route" icon="$check" size="17" />
+        </router-link>
+        <div class="version">v0.5.0</div> <!-- x-release-please-version -->
       </v-list>
     </v-menu>
   </nav>
@@ -84,9 +96,19 @@ nav a, nav button {
   border-radius: 10px;
   text-decoration: none;
 }
-nav :is(a, button):hover { background: #dceef9 }
+nav :is(a, button):hover, nav button[aria-expanded="true"] { background: #dceef9 }
 nav .current { color: #075579; background: #c5e9fc; font-weight: 900 }
+.version {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding: 9px 8px 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
 .short { display: none }
+@media (min-width: 1001px) {
+  nav button { gap: 8px; padding-inline: 10px }
+}
 @media (max-width: 1000px) {
   nav { padding: 0 6px }
   nav a, nav button {
