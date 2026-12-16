@@ -85,12 +85,15 @@ export default {
   flex-wrap: wrap;
   color: var(--muted);
   font-size: 14px;
-  padding: 6px 0;
+  padding-block: 6px;
 }
 .pager button { color: var(--ink); min-height: 44px; font-weight: 700 }
 .jump { padding: 14px; box-shadow: 0 8px 26px #12394920 }
 .jump input { border: 1px solid var(--field); width: 72px; height: 44px; border-radius: 9px; padding: 6px }
 @media (max-width: 760px) {
   .pager { gap: 3px }
+}
+@media (max-width: 340px) {
+  .table-actions { column-gap: 4px; font-size: 13px }
 }
 </style>

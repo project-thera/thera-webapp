@@ -5,22 +5,23 @@
       :key="link.route"
       :to="{ name: link.route, query: link.query }"
       :class="{ current: currentSection === link.route }"
+      :aria-label="$t(link.title)"
       :aria-current="currentSection === link.route ? 'page' : undefined"
     >
-      <v-icon :icon="link.icon" size="21" />
-      {{ $t(link.title) }}
+      <v-icon :icon="link.icon" :size="mobile ? 24 : 21" />
+      <span class="label">{{ $t(link.title) }}</span>
     </router-link>
     <v-menu
       v-if="adminLinks.length"
       class="rail-menu"
-      :location="$vuetify.display.width <= 760 ? 'top end' : 'bottom start'"
+      :location="mobile ? 'top end' : 'bottom start'"
       width="236"
       offset="8"
       transition="rail-menu"
     >
       <template #activator="{ props }">
-        <button v-bind="props" :class="{ current: isAdminSection }">
-          <v-icon :icon="mdiCogOutline" size="21" />
+        <button v-bind="props" :class="{ current: isAdminSection }" :aria-label="$t('views.menu.administration')">
+          <v-icon :icon="mdiCogOutline" :size="mobile ? 24 : 21" />
           <span class="long">{{ $t("views.menu.administration") }}</span>
           <span class="short">Admin</span>
           <v-icon class="rail-chevron" icon="$chevronDown" size="16" />
@@ -55,6 +56,9 @@ export default {
     return { mdiCogOutline };
   },
   computed: {
+    mobile() {
+      return this.$vuetify.display.width <= 760;
+    },
     visibleLinks() {
       return [
         {
@@ -107,7 +111,8 @@ nav .current { color: #075579; background: #c5e9fc; font-weight: 900 }
 }
 .short { display: none }
 @media (min-width: 1001px) {
-  nav button { gap: 8px; padding-inline: 10px }
+  nav button { position: relative; padding-inline-end: 28px }
+  .rail-chevron.v-icon { position: absolute; inset-inline-end: 8px }
 }
 @media (max-width: 1000px) {
   nav { padding: 0 6px }
@@ -128,16 +133,14 @@ nav .current { color: #075579; background: #c5e9fc; font-weight: 900 }
     inset: auto 0 0;
     z-index: 10;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(max-content, 1fr);
+    grid-auto-columns: 1fr;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     gap: 2px;
     background: white;
     border-top: 1px solid var(--line);
   }
+  .label, .short { display: none }
   nav a, nav button { padding: 6px 0 }
   nav .current { background: #e0f7f8 }
-}
-@media (max-width: 355px) {
-  nav a, nav button { font-size: 12px }
 }
 </style>
