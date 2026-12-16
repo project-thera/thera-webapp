@@ -84,7 +84,7 @@ export function installGlobals(app, { axios, serverParameters } = {}) {
         return this.$moment(datetime).format("HH:mm");
       }
 
-      return this.$moment(datetime).format("D MMM");
+      return this.$moment(datetime).format("D MMM YYYY");
     }
 
     return this.$moment(datetime).format("DD/MM/YY");

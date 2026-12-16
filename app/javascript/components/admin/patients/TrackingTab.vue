@@ -1,26 +1,37 @@
 <template>
   <v-row class="h-100">
     <v-col>
-      <v-sheet height="64">
-        <v-toolbar flat>
-          <v-btn variant="outlined" class="mr-4" color="grey darken-2" @click="setToday">
+      <div class="calendar-toolbar">
+          <v-btn variant="text" size="small" class="mr-4" @click="setToday">
             Hoy
           </v-btn>
-          <v-btn fab text small color="grey darken-2" @click="prev">
+          <v-btn
+            icon
+            variant="text"
+            size="small"
+            aria-label="Anterior"
+            @click="prev"
+          >
             <v-icon icon="$chevronLeft"></v-icon>
           </v-btn>
-          <v-btn fab text small color="grey darken-2" @click="next">
+          <v-btn
+            icon
+            variant="text"
+            size="small"
+            aria-label="Siguiente"
+            @click="next"
+          >
             <v-icon icon="$chevronRight"></v-icon>
           </v-btn>
-          <v-toolbar-title v-if="$refs.calendar">
-            {{ $refs.calendar.title }}
-          </v-toolbar-title>
+          <span class="calendar-title text-capitalize">
+            {{ calendarTitle }}
+          </span>
           <v-spacer></v-spacer>
-          <v-menu bottom right>
+          <v-menu location="bottom end">
             <template #activator="{ props }">
-              <v-btn variant="outlined" color="grey darken-2" v-bind="props">
+              <v-btn variant="text" size="small" v-bind="props">
                 <span>{{ typeToLabel[type] }}</span>
-                <v-icon right icon="$menuDown"></v-icon>
+                <v-icon end icon="$menuDown"></v-icon>
               </v-btn>
             </template>
             <v-list>
@@ -35,8 +46,7 @@
               </v-list-item>
             </v-list>
           </v-menu>
-        </v-toolbar>
-      </v-sheet>
+      </div>
       <v-sheet height="500">
         <v-calendar
           ref="calendar"
@@ -113,7 +123,7 @@ export default {
   },
   data: instance => {
     return {
-      focus: "",
+      focus: new Date().toISOString().slice(0, 10),
       type: "month",
       typeToLabel: {
         month: "Mes",
@@ -129,8 +139,16 @@ export default {
       )
     };
   },
-  mounted() {
-    this.$refs.calendar.checkChange();
+  computed: {
+    calendarTitle() {
+      const date = this.focus
+        ? new Date(`${this.focus}T12:00:00`)
+        : new Date();
+      return date.toLocaleDateString("es-AR", {
+        month: "long",
+        year: "numeric"
+      });
+    }
   },
   methods: {
     viewDay({ date }) {
@@ -141,13 +159,24 @@ export default {
       return event.color;
     },
     setToday() {
-      this.focus = "";
+      this.focus = new Date().toISOString().slice(0, 10);
+    },
+    step(direction) {
+      const date = new Date(`${this.focus}T12:00:00`);
+      if (this.type === "month") {
+        date.setMonth(date.getMonth() + direction);
+      } else if (this.type === "week") {
+        date.setDate(date.getDate() + 7 * direction);
+      } else {
+        date.setDate(date.getDate() + direction);
+      }
+      this.focus = date.toISOString().slice(0, 10);
     },
     prev() {
-      this.$refs.calendar.prev();
+      this.step(-1);
     },
     next() {
-      this.$refs.calendar.next();
+      this.step(1);
     },
     showEvent({ nativeEvent, event }) {
       const open = () => {
@@ -205,3 +234,25 @@ export default {
   }
 };
 </script>
+
+<style scoped>
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.calendar-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+:deep(.v-calendar-weekly__day-label .v-icon-btn--active) {
+  background: #00b1c7 !important;
+  border-color: #00b1c7 !important;
+  color: #fff !important;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+}
+</style>

@@ -1,8 +1,5 @@
 <template>
-  <div v-if="exercise">
-    <h1>Editar ejercicio {{ exercise }}</h1>
-    <Form :exercise="exercise" />
-  </div>
+  <Form v-if="exercise" :title="`Editar ejercicio ${exercise}`" :exercise="exercise" />
 </template>
 
 <script>

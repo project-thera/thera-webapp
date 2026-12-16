@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="blow" viewBox="0 0 48 48">
+    <g fill="none" stroke-linecap="round">
+      <path d="M5 18h16a6 6 0 1 0-6-6m-9 20h17a5 5 0 1 1-5 5" stroke="#087790" stroke-width="3.8"/>
+      <path d="M11 25h25a7 7 0 1 0-7-7" stroke="#009eac" stroke-width="4"/>
+    </g>
+    <circle cx="4" cy="25" r="2" fill="#009eac"/>
+    <path d="m36 29 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e89a17"/>
+  </symbol>
+  <symbol id="speech" viewBox="0 0 48 48">
+    <path d="M24 33v10m-7 0h14M10 20v2a14 14 0 0 0 28 0v-2" fill="none" stroke="#3a6179" stroke-width="4" stroke-linecap="round"/>
+    <rect x="15" y="3" width="18" height="27" rx="9" fill="#e68135"/>
+    <path d="M24 3a9 9 0 0 1 9 9v9a9 9 0 0 1-9 9z" fill="#ffb343"/>
+    <path d="M16 12h5m-5 6h5m-5 6h5m6-12h5m-5 6h5m-5 6h5" stroke="#9b4926" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m6 6 4 5m32-5-4 5" stroke="#eb962f" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+</svg>

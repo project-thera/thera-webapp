@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" fill="none">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#eaf6fc" stop-opacity="0"/>
+      <stop offset=".56" stop-color="#a9e0f7"/>
+      <stop offset="1" stop-color="#5db7dc"/>
+    </linearGradient>
+    <linearGradient id="tube">
+      <stop stop-color="#46cfc3"/><stop offset=".17" stop-color="#9ff5e8"/>
+      <stop offset=".65" stop-color="#b5f8e9"/><stop offset="1" stop-color="#53c6c3"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#fff6b0"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <g id="joint"><circle r="8" fill="#365b73"/><circle r="4" fill="#a4ccdb"/></g>
+    <g id="spark" fill="white"><path d="M0-10Q1-1 8 0 1 1 0 10-1 1-8 0-1-1 0-10"/></g>
+    <path id="hose" d="M91 69C48 16 2 78 52 94s-5-62-21-4-66 53-89 33"/>
+  </defs>
+  <!-- Workshop, glass assembly chamber and cables -->
+  <path fill="url(#wall)" d="M0 0h300v380H0z"/>
+  <g stroke="#96d1e6" stroke-width="3">
+    <path d="M-6 35 47 90v209L-8 353m314-309-52 51v206l52 43M12 246h276"/>
+    <path fill="#f3fdff" d="m-5 51 45 48v33l-45-35zm310 0-45 48v33l45-35z"/>
+    <path d="M17 74v39m266-39v39"/>
+  </g>
+  <g fill="#349fc8"><path d="M0 228q0-7 7-7h14q8 0 8 7v76L0 334zm300-56h-20q-8 0-8 8v123l28 26z"/></g>
+  <path d="M282 196h18m-18 8h18m-18 8h18M7 234h14m-14 7h14" stroke="#b1ebf9" stroke-width="3"/>
+  <g stroke-width="10" stroke="#467c95">
+    <use href="#hose"/><use href="#hose" transform="translate(300 14) scale(-1 1)"/>
+  </g>
+  <g stroke-width="7" stroke="#ffc673" stroke-dasharray="7 2">
+    <use href="#hose"/><use href="#hose" transform="translate(300 14) scale(-1 1)"/>
+  </g>
+  <rect x="55" y="61" width="190" height="260" rx="44" fill="url(#tube)" stroke="#219cae" stroke-width="4"/>
+  <path d="M65 283V104q0-33 37-34m132 196V106" stroke="#fff" stroke-opacity=".62" stroke-width="5" stroke-linecap="round"/>
+  <path d="M111 79h77l41 185H70z" fill="url(#beam)" opacity=".9"/>
+  <g stroke="#547790" stroke-width="4">
+    <path d="M117-5v19q0 18 15 27m24-49v48m23-42c0 23-12 22-12 42"/>
+  </g>
+  <path d="M95 70Q99 25 150 25t55 45" fill="#ffa63c" stroke="#ae602b" stroke-width="3"/>
+  <path d="M109 48q14-18 41-17" stroke="#ffdb88" stroke-width="5" stroke-linecap="round"/>
+  <rect x="88" y="54" width="124" height="23" rx="10" fill="#f48b32" stroke="#aa5824" stroke-width="3"/>
+  <rect x="106" y="72" width="88" height="11" rx="5" fill="#fff9ae" stroke="#dc762d" stroke-width="3"/>
+  <g fill="#ab5325"><circle cx="100" cy="65" r="4"/><circle cx="200" cy="65" r="4"/></g>
+  <path d="M0 337 55 294h190l55 43v43H0" fill="#d5f1f9"/>
+  <path d="M0 357h300M34 380l54-86m178 86-54-86m-62 86v-86" stroke="#84c8e4" stroke-width="2.5"/>
+  <ellipse cx="150" cy="340" rx="123" ry="23" fill="#529bb7" opacity=".38"/>
+  <path fill="#236791" d="M37 302h226v21c0 38-226 38-226 0z"/>
+  <ellipse cx="150" cy="302" rx="113" ry="29" fill="#3789ae"/>
+  <path fill="#ed9437" d="M64 295h172v11c0 30-172 30-172 0z"/>
+  <ellipse cx="150" cy="295" rx="86" ry="22" fill="#ffd372" stroke="#ed9437" stroke-width="2"/>
+  <ellipse cx="150" cy="295" rx="57" ry="11" fill="#d38328" opacity=".45"/>
+  <path d="M125 340h50" stroke="#8beaec" stroke-width="5" stroke-linecap="round"/>
+  <!-- Segmented limbs, control panel and waving hand -->
+  <g stroke-linecap="round">
+    <path d="M135 236 129 288m36-52 7 52M127 202q-27 4-34 30m80-29q35 7 46-40" stroke="#395e78" stroke-width="9"/>
+    <path d="M135 236 129 288m36-52 7 52M127 202q-27 4-34 30m80-29q35 7 46-40" stroke="#88afbf" stroke-width="5" stroke-dasharray="3 3"/>
+    <use href="#joint" x="132" y="265"/><use href="#joint" x="169" y="265"/>
+    <use href="#joint" x="104" y="214"/><use href="#joint" x="205" y="191"/>
+    <path d="M109 293q4-14 24-7l3 10h-25q-5 0-2-3m82 0q-4-14-24-7l-3 10h25q5 0 2-3" fill="#38566c"/>
+    <path d="M84 244q-2-17 10-14t8 15" stroke="#45768a" stroke-width="7"/>
+    <g transform="translate(220 158) rotate(16)" stroke="#41647b" stroke-width="6">
+      <path d="M-10-2v-12m9 10v-17M8-4v-14m-17 21-10-8"/>
+      <rect fill="#648da4" x="-11" y="-6" width="21" height="14" rx="6" stroke-width="3"/>
+    </g>
+    <path d="m231 132 6-7m-1 14 10-3" stroke="#09819e" stroke-width="3"/>
+  </g>
+  <rect x="141" y="172" width="18" height="30" fill="#365a6d"/>
+  <path d="M119 204q27-23 62 0l-5 42q-29 11-53 0z" fill="#567d96"/>
+  <path d="M150 194q16 0 31 10l-5 42-26 5z" fill="#76adc1"/>
+  <rect x="129" y="208" width="42" height="26" rx="5" fill="#34566e"/>
+  <path d="M134 221h7l4-6 6 13 4-9 4 2h7" stroke="#7af1e1" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="144" cy="241" r="3" fill="#ffca41"/><circle cx="156" cy="241" r="3" fill="#b2f5ea"/>
+  <use href="#spark" x="82" y="158"/><use href="#spark" x="211" y="241"/><use href="#spark" x="98" y="101"/>
+</svg>

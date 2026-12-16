@@ -1,17 +1,14 @@
 <template>
   <div>
-    <Teleport to="#search-input">
-      <SearchInput
-        route="admin-groups"
-        :placeholder="$t('views.groups.index.search')"
-        search-param="nameCont"
-        :filters="$store.state.filters.adminGroups"
-      />
-    </Teleport>
-
     <h1 class="pb-4">
       {{ $t("views.groups.index.title") }}
     </h1>
+    <SearchInput
+      route="admin-groups"
+      :placeholder="$t('views.groups.index.search')"
+      search-param="nameCont"
+      :filters="$store.state.filters.adminGroups"
+    />
 
     <v-row no-gutters>
       <SkeletonSuspense :object="groups">

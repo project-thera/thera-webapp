@@ -7,16 +7,14 @@
         locals: {
           id: "email-input",
           label: "Email",
-          field: f.email_field(:email, id: "email-input"),
-          style: "left: -6px"
+          field: f.email_field(:email, id: "email-input", autocomplete: "email")
         } %>
 
   <%= render partial: "devise/shared/field",
         locals: {
           id: "password-input",
           label: "Contraseña",
-          field: f.password_field(:password, id: "password-input"),
-          style: "left: -10px"
+          field: f.password_field(:password, id: "password-input", autocomplete: "current-password")
         } %>
 
   <!--
@@ -38,9 +36,7 @@
   <% end %>
 
   <div class="actions" style="margin-top: 15px;">
-    <%= f.submit t('.sign_in'),
-          class: 'v-btn v-btn--has-bg theme--light v-size--default primary',
-          style: 'width: 100%' %>
+    <%= f.submit t('.sign_in'), class: "auth-submit" %>
   </div>
 <% end %>
 

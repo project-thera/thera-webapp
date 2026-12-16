@@ -1,5 +1,5 @@
 <template>
-  <v-btn tile color="success" :to="to">
+  <v-btn color="primary" :to="to">
     <v-icon icon="$plus" start></v-icon>{{ text }}
   </v-btn>
 </template>

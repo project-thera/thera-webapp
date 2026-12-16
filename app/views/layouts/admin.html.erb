@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="es-AR">
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= content_for?(:title) ? yield(:title) : "Proyecto Thera - Administración" %></title>
 
     <%= favicon_link_tag '/favicon.ico' %>
@@ -19,7 +20,7 @@
       nil,
       id: "app",
       data: { 
-        current_user: { id: @current_user.id, username: @current_user.username, groups: @current_user.cached_groups },
+        current_user: { id: @current_user.id, username: @current_user.username, fullname: @current_user.fullname, groups: @current_user.cached_groups },
         parameters: {
           exercise_types: Exercise.exercise_types,
           exercise_type_goals: Exercise.exercise_type_goals,

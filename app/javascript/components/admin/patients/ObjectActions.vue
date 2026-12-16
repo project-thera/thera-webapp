@@ -1,21 +1,8 @@
 <template>
-  <div>
-    <v-btn
-      v-if="$can('show', patient)"
-      icon
-      :title="$t('views.actions.show')"
-      @click.stop="
-        $router.push({
-          name: 'admin-patients-show',
-          params: { id: patient.id }
-        })
-      "
-    >
-      <v-icon icon="$eye"></v-icon>
-    </v-btn>
-
+  <MoreActions>
     <ResourceActionButton
       v-if="$can('startSupervision', patient)"
+      as-list
       :resource="patient"
       :title="$t('views.actions.startSupervision')"
       :message="
@@ -24,12 +11,10 @@
         })
       "
       action="start_supervision"
-    >
-      <v-icon icon="$accountPlus"></v-icon>
-    </ResourceActionButton>
-
+    />
     <ResourceActionButton
       v-if="$can('stopSupervision', patient)"
+      as-list
       :resource="patient"
       :title="$t('views.actions.stopSupervision')"
       :message="
@@ -38,10 +23,8 @@
         })
       "
       action="stop_supervision"
-    >
-      <v-icon icon="$accountMinus"></v-icon>
-    </ResourceActionButton>
-  </div>
+    />
+  </MoreActions>
 </template>
 
 <script>
@@ -54,5 +37,3 @@ export default {
   }
 };
 </script>
-
-<style lang="sass" scoped></style>

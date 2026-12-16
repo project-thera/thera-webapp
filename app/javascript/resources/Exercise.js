@@ -1,8 +1,6 @@
 import APILibrary from "@/resources/APILibrary";
 import BaseResource from "@/resources/BaseResource";
 
-import { exerciseTypes } from "@/data/exercise-types";
-
 class Exercise extends BaseResource {
   // required by active-resource
   // https://github.com/nicklandgrebe/active-resource.js/issues/47

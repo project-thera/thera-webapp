@@ -44,6 +44,10 @@ module JSONAPI
         )
 
         resources.each do |resource|
+          # Included records share this result. Apply the request includes
+          # only to the primary model, not to each nested record.
+          next unless resource._model.is_a?(@resource_klass._model_class)
+
           authorize_model_includes(resource._model)
         end
       end

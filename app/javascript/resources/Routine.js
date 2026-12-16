@@ -27,6 +27,16 @@ class Routine extends BaseResource {
   toString() {
     return `Rutina ${this.name}`;
   }
+
+  static forPatient(patientId, { discarded, page, perPage }) {
+    // The nested user endpoint applies the discarded filter to the user.
+    return this.where({ patientId, discarded })
+      .includes({ routineExercises: ["exercise"] })
+      .order({ updatedAt: "desc", id: "desc" })
+      .page(page)
+      .perPage(perPage)
+      .all();
+  }
 }
 
 export default APILibrary.createResource(Routine);

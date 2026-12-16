@@ -1,6 +1,6 @@
 <template>
   <div v-if="user">
-    <h1>Editar usuario {{ user.username }}</h1>
+    <h1 class="page-head">Editar usuario {{ user.username }}</h1>
     <Form :user="user" />
   </div>
 </template>

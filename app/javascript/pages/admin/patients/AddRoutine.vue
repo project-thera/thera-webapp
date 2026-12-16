@@ -1,7 +1,9 @@
 <template>
   <Suspense :object="patient">
-    <h1>Agregar Rutina</h1>
-    <AddRoutineForm :patient="patient" />
+    <div v-if="patient">
+      <h1 class="page-head">Agregar Rutina</h1>
+      <AddRoutineForm :patient="patient" />
+    </div>
   </Suspense>
 </template>
 

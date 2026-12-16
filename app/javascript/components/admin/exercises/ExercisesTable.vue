@@ -21,8 +21,15 @@
         <thead>
           <tr>
             <th>{{ $t("attributes.exercise.name") }}</th>
-            <th>{{ $t("attributes.exercise.exerciseType") }}</th>
-            <th>{{ $t("attributes.exercise.description") }}</th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.exercise.exerciseType") }}
+            </th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.exercise.description") }}
+            </th>
+            <th class="d-none d-md-table-cell">
+              {{ $t("attributes.user.updatedAt") }}
+            </th>
             <th></th>
           </tr>
         </thead>
@@ -30,8 +37,6 @@
           <tr
             v-for="exercise in exercises.toArray()"
             :key="exercise.id"
-            @mouseover="selectedRow = exercise.id"
-            @mouseleave="selectedRow = 0"
             @click="
               $can('show', exercise) &&
                 $router.push({
@@ -44,18 +49,17 @@
               <v-icon v-if="exercise.discarded" icon="$delete"></v-icon>
               {{ exercise.name }}
             </td>
-            <td>
+            <td class="d-none d-md-table-cell">
               {{ $serverParameters.exercise_types[exercise.exerciseType] }}
             </td>
-            <td>
+            <td class="d-none d-md-table-cell">
               {{ exercise.description }}
             </td>
-            <td class="object-actions text-right d-none d-md-table-cell">
-              <ObjectActions
-                v-if="selectedRow === exercise.id"
-                :exercise="exercise"
-              />
-              <div v-else>{{ $minifyUpdatedAt(exercise.updatedAt) }}</div>
+            <td class="d-none d-md-table-cell text-no-wrap">
+              {{ $minifyUpdatedAt(exercise.updatedAt) }}
+            </td>
+            <td class="object-actions text-right">
+              <ObjectActions :exercise="exercise" />
             </td>
           </tr>
         </tbody>
@@ -79,7 +83,6 @@ export default {
   },
   data({ exercises }) {
     return {
-      selectedRow: 0,
       selectedRows: [],
       exercisesArray: exercises.toArray()
     };

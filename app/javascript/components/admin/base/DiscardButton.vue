@@ -1,6 +1,5 @@
 <template>
-  <!-- FIXME -->
-  <v-btn tile text title="Cancelar" @click="$router.back()">
+  <v-btn variant="text" title="Cancelar" :to="to">
     {{ $t("views.actions.cancel") }}
   </v-btn>
 </template>

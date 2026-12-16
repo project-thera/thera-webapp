@@ -6,15 +6,12 @@
   <%= render partial: "devise/shared/field",
         locals: {
           id: "email-input",
-          label: f.label(:email),
-          field: f.email_field(:email, autofocus: true, id: "email-input"),
-          style: "left: -6px"
+          label: "Email",
+          field: f.email_field(:email, autofocus: true, id: "email-input", autocomplete: "email")
         } %>
 
-  <div class="actions" style="margin-top: 15px;">
-    <%= f.submit t('.send_me_reset_password_instructions'),
-          class: 'v-btn v-btn--has-bg theme--light v-size--default primary',
-          style: 'width: 100%' %>
+  <div class="actions">
+    <%= f.button t('.send_me_reset_password_instructions'), class: "auth-submit" %>
   </div>
 <% end %>
 

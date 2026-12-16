@@ -21,31 +21,27 @@
         </v-col>
       </v-row>
 
-      <v-row v-if="patientVideos.length == 0">
-        <p>El paciente no tiene videos</p>
+      <v-row v-if="error">
+        <v-col>
+          <p class="mb-4">No se pudieron cargar los videos.</p>
+          <v-btn color="primary" @click="loadPatientVideos(page)">
+            Reintentar
+          </v-btn>
+        </v-col>
       </v-row>
 
-      <!--
-      <v-row>
-        <v-btn
-          v-if="$can('addRoutine', patient)"
-          class="mt-2"
-          color="primary"
-          :title="$t('views.actions.addRoutine')"
-          @click.stop="
-            $router.push({
-              name: 'admin-patients-add-routine',
-              params: { id: patient.id }
-            })
-          "
-        >
-          Agregar Rutina
-        </v-btn>
+      <v-row v-else-if="patientVideos.length == 0">
+        <v-col class="text-center py-12">
+          <p>{{ $t("views.commons.emptyList") }}</p>
+        </v-col>
       </v-row>
-      -->
 
-      <div>
-        <v-pagination v-model="page" :length="pageCount" @input="paginate" />
+      <div v-if="!error">
+        <v-pagination
+          v-model="page"
+          :length="pageCount"
+          @update:model-value="paginate"
+        />
       </div>
     </v-container>
   </div>
@@ -69,6 +65,7 @@ export default {
       pageCount: 1,
       page: 1,
       loading: true,
+      error: false,
       perPage,
       colSize
     };
@@ -85,20 +82,25 @@ export default {
   methods: {
     async loadPatientVideos(pageNumber) {
       this.loading = true;
+      this.error = false;
 
-      const videoPatientsCollection = await this.patient
-        .patientVideos()
-        .page(pageNumber)
-        .perPage(this.perPage)
-        .all();
+      try {
+        const videoPatientsCollection = await this.patient
+          .patientVideos()
+          .page(pageNumber)
+          .perPage(this.perPage)
+          .all();
 
-      console.log(videoPatientsCollection);
-      this.patientVideos = videoPatientsCollection.toArray();
-      this.pageCount = Math.ceil(
-        videoPatientsCollection.meta().recordCount / this.perPage
-      );
-
-      this.loading = false;
+        this.patientVideos = videoPatientsCollection.toArray();
+        this.pageCount = Math.ceil(
+          videoPatientsCollection.meta().recordCount / this.perPage
+        );
+      } catch (e) {
+        this.patientVideos = [];
+        this.error = true;
+      } finally {
+        this.loading = false;
+      }
     },
     paginate(pageNumber) {
       this.page = pageNumber;

@@ -1,10 +1,10 @@
 <template>
-  <v-app>
+  <v-app class="thera-admin">
     <Navbar />
-    <v-main>
-      <v-container fluid class="pa-12">
+    <v-main class="admin-main">
+      <div class="admin-page">
         <router-view />
-      </v-container>
+      </div>
     </v-main>
     <v-snackbar
       v-model="toastState.show"
@@ -14,7 +14,7 @@
     >
       {{ toastState.text }}
       <template #actions>
-        <v-btn icon variant="text" @click="toastState.show = false">
+        <v-btn icon variant="text" aria-label="Cerrar" @click="toastState.show = false">
           <v-icon icon="$close" />
         </v-btn>
       </template>
@@ -33,15 +33,4 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
-@import "@/assets/stylesheets/_variables.scss";
-
-.v-application {
-  font-family: $primary-font-family;
-}
-
-// h1,
-// h2 {
-//   font-weight: 600;
-// }
-</style>
+<style src="@/assets/stylesheets/admin.css"></style>

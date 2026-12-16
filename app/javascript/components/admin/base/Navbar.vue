@@ -1,98 +1,78 @@
 <template>
-  <div>
-    <v-app-bar>
-      <v-app-bar-nav-icon
-        class="text-white d-lg-none"
-        size="x-large"
-        :ripple="false"
-        icon="$menu"
-        :title="$t('views.actions.menu')"
-        @click="drawer = !drawer"
-      />
-
-      <router-link v-if="!lgAndUp" to="/admin/usuarios">
-        <!-- <v-img class="mx-2 brand-logo" contain :src="Logo" /> -->
-      </router-link>
-
-      <v-spacer />
-
-      <div id="search-input"></div>
-
-      <v-spacer />
-
-      <UserMenu />
-    </v-app-bar>
-
-    <SideNav :drawer="drawer" />
-  </div>
+  <header class="brand-rail">
+    <router-link class="logo" :to="{ name: 'admin-patients' }" aria-label="Proyecto Thera">
+      <img :src="mark" alt="" width="44" />
+      <span>Proyecto Thera</span>
+    </router-link>
+    <SideNav />
+    <div class="workshop" aria-hidden="true">
+      <img :src="mark" alt="" />
+    </div>
+    <UserMenu />
+  </header>
 </template>
 
-<script>
-// import Logo from "@/assets/images/isologotipo_b_blanco.svg";
-
-export default {
-  name: "Navbar",
-  data() {
-    return {
-      // Logo,
-      drawer: false
-    };
-  },
-  computed: {
-    lgAndUp() {
-      return this.$vuetify.display.lgAndUp;
-    }
-  }
-};
+<script setup>
+import mark from "@/assets/brand/mark.svg";
 </script>
 
-<style lang="scss" scoped>
-@import "@/assets/stylesheets/_variables.scss";
-// @import '../../assets/styles/main.scss';
-
-.v-app-bar {
-  background-color: $primary-color !important;
-  left: 0px !important;
-  z-index: 7;
+<style scoped>
+.brand-rail {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  overflow-y: auto;
+  border-right: 1px solid #d7e6ef;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 62px, #089de309 62px 63px),
+    linear-gradient(185deg, #e1f3ff, #f0f9fe 58%, #d9f1fc);
 }
-
-$header-height: 64px;
-
-// header {
-//   height: $header-height;
-// }
-
-:deep(.v-toolbar__content) {
-  padding-bottom: 0;
-  padding-top: 0;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 28px auto 42px;
+  color: #124567;
+  text-decoration: none;
+  font: 26px/1 "Bebas Neue", sans-serif;
+  white-space: nowrap;
 }
-
-.brand {
-  width: 156px;
-  height: 100%;
-  padding-bottom: 8px;
+.logo span { padding-top: 4px }
+.workshop {
+  margin-top: auto;
+  position: relative;
+  flex: none;
+  aspect-ratio: 300/380;
+  background: url("../../../assets/brand/workshop.svg") center bottom/contain no-repeat;
+  mask-image: linear-gradient(transparent, black 11%);
 }
-
-.brand-logo {
-  max-width: 140px;
-  height: 62px;
+.workshop img {
+  position: absolute;
+  width: 31%;
+  left: 34.5%;
+  top: 23.5%;
+  transform: rotate(-7deg);
 }
-
-:deep(.v-toolbar__content > .v-btn.v-btn--icon:first-child) {
-  margin-left: -16px;
+@media (max-height: 730px), (max-width: 1000px) {
+  .workshop { display: none }
 }
-
-:deep(.v-toolbar__content > .v-btn.v-btn--icon:last-child) {
-  margin-right: -16px;
+@media (min-width: 761px) and (max-width: 1000px) {
+  .logo span { display: none }
 }
-
-:deep(.v-btn--icon:hover) {
-  background-color: rgba(0, 0, 0, 0.3);
-}
-
-:deep(.v-btn--icon.v-btn--size-x-large) {
-  height: 100%;
-  //Los botones son cuadrados
-  width: $header-height;
+@media (max-width: 760px) {
+  .brand-rail {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 62px;
+    padding: 0 18px;
+    border: 0;
+  }
+  .logo { margin: 0; font-size: 24px }
+  .logo img { width: 36px }
 }
 </style>

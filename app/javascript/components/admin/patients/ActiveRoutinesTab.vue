@@ -3,11 +3,12 @@
     :load-routines="loadRoutines"
     v-bind="$data"
     :patient="patient"
-    :loading="loading"
   />
 </template>
+
 <script>
 import User from "@/resources/User";
+import Routine from "@/resources/Routine";
 import RoutinesCards from "./RoutinesCards";
 
 export default {
@@ -25,28 +26,32 @@ export default {
       routines: [],
       perPage: 4,
       pageCount: 1,
-      loading: true
+      loading: true,
+      error: false
     };
   },
   methods: {
     async loadRoutines(pageNumber) {
       this.loading = true;
+      this.error = false;
 
-      const routineCollection = await this.patient
-        .routines()
-        .includes({ routineExercises: ["exercise"] })
-        .where({ discarded: false })
-        .order({ updatedAt: "desc" })
-        .page(pageNumber)
-        .perPage(this.perPage)
-        .all();
+      try {
+        const routineCollection = await Routine.forPatient(this.patient.id, {
+          discarded: false,
+          page: pageNumber,
+          perPage: this.perPage
+        });
 
-      this.routines = routineCollection.toArray();
-      this.pageCount = Math.ceil(
-        routineCollection.meta().recordCount / this.perPage
-      );
-
-      this.loading = false;
+        this.routines = routineCollection.toArray();
+        this.pageCount = Math.ceil(
+          routineCollection.meta().recordCount / this.perPage
+        );
+      } catch (e) {
+        this.routines = [];
+        this.error = true;
+      } finally {
+        this.loading = false;
+      }
     }
   }
 };

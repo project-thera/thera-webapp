@@ -28,3 +28,15 @@ JSONAPI.configure do |config|
   config.default_processor_klass_name = "JSONAPI::Authorization::AuthorizingProcessor"
   config.exception_class_allowlist = [Pundit::NotAuthorizedError]
 end
+
+module JsonapiRelationArel
+  def get_join_arel_node(records, relationship, join_type, options = {})
+    records = records.all unless records.respond_to?(:arel)
+    super
+  end
+end
+
+Rails.application.config.to_prepare do
+  manager = JSONAPI::ActiveRelation::JoinManager.singleton_class
+  manager.prepend(JsonapiRelationArel) unless manager.ancestors.include?(JsonapiRelationArel)
+end

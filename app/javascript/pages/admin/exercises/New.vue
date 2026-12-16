@@ -1,13 +1,5 @@
 <template>
-  <div>
-    <article>
-      <h1 class="mb-2">
-        {{ $t("views.exercises.new.title") }}
-      </h1>
-
-      <Form />
-    </article>
-  </div>
+  <Form :title="$t('views.exercises.new.title')" />
 </template>
 
 <script>

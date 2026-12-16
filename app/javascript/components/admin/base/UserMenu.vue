@@ -1,50 +1,61 @@
 <template>
-  <div id="user-menu" align="center">
-    <v-menu attach="#user-menu" location="bottom end">
-      <template #activator="{ props }">
-        <v-btn icon size="x-large" class="text-white" :ripple="false" v-bind="props">
-          <v-icon icon="$accountCircle"></v-icon>
-        </v-btn>
-      </template>
-
-      <v-list>
-        <!-- <v-list-item :key="'Cambiar contraseña'">
-          <v-list-item-action tile class="mr-2">
-            <v-icon color="grey darken-1">
-              vpn_key
-            </v-icon>
-          </v-list-item-action>
-          <v-list-item-content>
-            <v-list-item-title> Cambiar contraseña </v-list-item-title>
-          </v-list-item-content>
-        </v-list-item> -->
-
-        <v-list-item
-          :key="'Cerrar sesión'"
-          data-no-turbolink="true"
-          :href="signOutUrl"
-        >
-          <template #prepend>
-            <v-icon icon="$exitToApp"></v-icon>
-          </template>
-          <v-list-item-title>Cerrar sesión</v-list-item-title>
-        </v-list-item>
-      </v-list>
-    </v-menu>
-  </div>
+  <v-menu location="bottom end">
+    <template #activator="{ props }">
+      <button v-bind="props" class="profile" :aria-label="accountName" :title="accountName">
+        <PersonAvatar :person="currentUser" />
+        <span class="identity">
+          <strong>{{ accountName }}</strong>
+          <small>{{ role }}</small>
+        </span>
+      </button>
+    </template>
+    <v-list>
+      <v-list-item :title="accountName" :subtitle="role" />
+      <v-list-item href="/users/sign_out" prepend-icon="$exitToApp" :title="$t('views.actions.signOut')" />
+    </v-list>
+  </v-menu>
 </template>
 
 <script>
 export default {
-  name: "UserMenu",
-  data() {
-    return {
-      signOutUrl: window.location.origin + "/users/sign_out",
-    };
-  },
+  computed: {
+    currentUser() {
+      return this.$store.state.user.currentUser;
+    },
+    accountName() {
+      return this.currentUser.fullname || this.currentUser.username;
+    },
+    role() {
+      return this.currentUser.hasGroup("System Administrator") ? "Administración" : "Supervisión";
+    }
+  }
 };
 </script>
 
-<!-- El componente del menu no toma el tile por lo que puse el border radius a 0 y no encontre otra forma de acomodar el menu en el top, hay que ver mejores soluciones -->
-
-<style scoped></style>
+<style scoped>
+.profile {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  background: white;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.profile:hover { background: #f0fbfb }
+.profile .avatar { background: #184757; color: white }
+.identity { min-width: 0 }
+strong, small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+small { font-size: 13px; color: var(--muted) }
+@media (max-height: 730px), (max-width: 1000px) {
+  .profile { margin-top: auto }
+}
+@media (max-width: 1000px) {
+  .profile { justify-content: center }
+  .identity { display: none }
+}
+@media (max-width: 760px) {
+  .profile { padding: 2px; background: none; border: 0; margin: 0 }
+}
+</style>
